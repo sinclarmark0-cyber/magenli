@@ -1,0 +1,125 @@
+{
+  "title": "WhatsApp Messages",
+  "subtitle": "View all received messages with analysis status",
+  "loadError": "Failed to load messages. Please try again later.",
+  "noMessages": "No messages found",
+  "noMessagesDescription": "Messages will appear here once received",
+  "sentimentEmpty": {
+    "title": "No {{sentiment}} messages are available",
+    "analyzedDescription": "Sentiment for this chat was last analyzed on {{date}}, when {{count}} {{sentiment}} messages were found. Those messages are no longer stored — they may have been deleted or removed by retention settings.",
+    "noAnalysisDescription": "No sentiment analysis is available for this chat yet. Run a new analysis to label recent messages by tone.",
+    "reanalyze": "Re-analyze now",
+    "queued": "Analysis queued…"
+  },
+  "search": {
+    "placeholder": "Search by sender, content, or chat...",
+    "noResults": "No messages match your search",
+    "adjustTerms": "Try adjusting your search terms"
+  },
+  "viewMode": {
+    "flat": "List",
+    "byChat": "By Chat",
+    "byType": "By Type"
+  },
+  "sort": {
+    "label": "Sort by",
+    "timestamp": "Time",
+    "senderName": "Sender",
+    "descending": "Newest first",
+    "ascending": "Oldest first"
+  },
+  "filters": {
+    "filterByType": "Filter by Type",
+    "allTypes": "All Types",
+    "all": "All",
+    "analyzed": "Analyzed",
+    "pending": "Pending",
+    "withDetections": "With Detections",
+    "showingMessagesForChat": "Showing messages for {{chatName}}",
+    "clearChatFilter": "Clear chat filter",
+    "showingMessagesForSentiment": "Showing {{sentiment}}-sentiment messages",
+    "sentimentLabels": {
+      "positive": "positive",
+      "neutral": "neutral",
+      "negative": "negative"
+    }
+  },
+  "types": {
+    "TEXT": "Text",
+    "IMAGE": "Image",
+    "AUDIO": "Audio",
+    "VIDEO": "Video",
+    "DOCUMENT": "Document",
+    "STICKER": "Sticker"
+  },
+  "stats": {
+    "total": "Total Messages",
+    "analyzed": "Analyzed",
+    "withDetections": "With Detections"
+  },
+  "table": {
+    "sender": "Sender",
+    "chat": "Chat",
+    "type": "Type",
+    "content": "Content",
+    "date": "Date",
+    "status": "Status"
+  },
+  "status": {
+    "analyzed": "Analyzed",
+    "pending": "Pending",
+    "failed": "Failed",
+    "failedTooltip": "Analysis failed: {{reason}}",
+    "harmful": "Harmful",
+    "clean": "Clean",
+    "sentimentLabels": {
+      "negative": "Negative",
+      "neutral": "Neutral",
+      "positive": "Positive"
+    },
+    "sentimentTooltip": {
+      "negative": "Negative tone detected by sentiment analysis (not a harmful-content detection)",
+      "neutral": "Neutral tone detected by sentiment analysis",
+      "positive": "Positive tone detected by sentiment analysis"
+    }
+  },
+  "badges": {
+    "group": "Group",
+    "private": "Private",
+    "unknownSenderTooltip": "WhatsApp didn't provide sender information for this message. This can happen with polls and system messages in groups.",
+    "unknownSenderInGroup": "Unknown Sender - {{groupName}}",
+    "sent": "Sent",
+    "received": "Received",
+    "whatsappDeleted": "Deleted on WhatsApp"
+  },
+  "details": {
+    "attachedMedia": "Attached Media",
+    "detectionDetails": "Detection Details",
+    "category": "Category",
+    "confidence": "Confidence",
+    "reasoning": "Reasoning",
+    "noContent": "[No content]",
+    "noContentByType": {
+      "AUDIO": "[Audio message]",
+      "PTT": "[Voice note]",
+      "IMAGE": "[Image]",
+      "VIDEO": "[Video]",
+      "DOCUMENT": "[Document]",
+      "STICKER": "[Sticker]",
+      "POLL": "[Poll]",
+      "UNKNOWN": "[No content]"
+    },
+    "at": "at"
+  },
+  "blur": {
+    "showMessage": "Show message",
+    "hideMessage": "Hide",
+    "showMedia": "Show media"
+  },
+  "summary": {
+    "button": "Summarize conversation",
+    "title": "Conversation summary",
+    "loading": "Generating summary...",
+    "error": "Could not generate summary. Please try again."
+  }
+}

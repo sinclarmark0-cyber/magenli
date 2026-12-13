@@ -1,0 +1,97 @@
+{
+  "title": "התראות התנהגותיות",
+  "subtitle": "דפוסים מדאיגים שזוהו על ידי בינה מלאכותית לאורך זמן",
+  "loadError": "טעינת ההתראות ההתנהגותיות נכשלה. אנא נסה שוב מאוחר יותר.",
+  "triggerAnalysis": "הפעל ניתוח",
+  "triggering": "מנתח...",
+  "triggerSuccess": "הניתוח הופעל בהצלחה",
+  "triggerError": "הפעלת הניתוח נכשלה. אנא נסה שוב.",
+  "noAlerts": "אין התראות התנהגותיות",
+  "noAlertsDescription": "לא זוהו דפוסי התנהגות מדאיגים בשיחות שלך.",
+  "noAlertsHint": "המערכת מנתחת היסטוריית שיחות כדי לזהות דפוסים כמו מניפולציה, גרומינג או הסלמה.",
+  "disabled": {
+    "title": "התראות התנהגותיות מושבתות",
+    "message": "הפעל התראות התנהגותיות בהגדרות כדי לקבל אזהרות על דפוסי התנהגות מדאיגים.",
+    "enableButton": "הפעל בהגדרות"
+  },
+  "patterns": {
+    "GROOMING": "גרומינג",
+    "MANIPULATION": "מניפולציה",
+    "ESCALATION": "הסלמה",
+    "ISOLATION": "בידוד",
+    "CONTROLLING": "התנהגות שולטת",
+    "EMOTIONAL_ABUSE": "התעללות רגשית",
+    "PEER_PRESSURE": "לחץ חברתי",
+    "INAPPROPRIATE_CONTACT": "מגע בלתי הולם"
+  },
+  "patternDescriptions": {
+    "GROOMING": "בניית אמון לניצול פגיעות",
+    "MANIPULATION": "שימוש בטקטיקות לשליטה או השפעה",
+    "ESCALATION": "הגברת עוצמת ההתנהגות המדאיגה",
+    "ISOLATION": "ניסיון להפריד מרשת התמיכה",
+    "CONTROLLING": "שליטה מוגזמת בהחלטות ובפעולות",
+    "EMOTIONAL_ABUSE": "מניפולציה רגשית מזיקה",
+    "PEER_PRESSURE": "לחץ כפייתי מחברים",
+    "INAPPROPRIATE_CONTACT": "אינטראקציות לא רצויות או בלתי הולמות"
+  },
+  "severityLevels": {
+    "low": "נמוכה",
+    "medium": "בינונית",
+    "high": "גבוהה",
+    "critical": "קריטית"
+  },
+  "riskLevels": {
+    "none": "אין סיכון",
+    "low": "סיכון נמוך",
+    "medium": "סיכון בינוני",
+    "high": "סיכון גבוה",
+    "critical": "סיכון קריטי"
+  },
+  "statuses": {
+    "active": "פעיל",
+    "acknowledged": "נקרא",
+    "dismissed": "נדחה"
+  },
+  "filters": {
+    "title": "סינונים",
+    "status": "סטטוס",
+    "pattern": "דפוס",
+    "severity": "חומרה מינימלית",
+    "allStatuses": "כל הסטטוסים",
+    "allPatterns": "כל הדפוסים",
+    "clearFilters": "נקה סינונים"
+  },
+  "alertCard": {
+    "from": "מאת",
+    "severity": "חומרה",
+    "pattern": "דפוס",
+    "overallRisk": "סיכון כולל",
+    "timeframe": "מסגרת זמן",
+    "evidence": "ראיות",
+    "evidenceCount": "קטע הודעה {{count}}",
+    "evidenceCount_plural": "{{count}} קטעי הודעות",
+    "unknownSender": "לא ידוע",
+    "actions": {
+      "markAsRead": "סמן כנקרא",
+      "viewMessages": "צפה בהודעות"
+    },
+    "markedAsReadAt": "סומן כנקרא {{time}}",
+    "summary": "סיכום"
+  },
+  "summary": {
+    "title": "סיכום התראות",
+    "totalActive": "התראות פעילות",
+    "bySeverity": "לפי חומרה",
+    "highestRisk": "סיכון הגבוה ביותר",
+    "noHighRisk": "אין אנשי קשר בסיכון גבוה",
+    "viewAll": "צפה בכל ההתראות"
+  },
+  "updateStatus": {
+    "success": "סטטוס ההתראה עודכן",
+    "error": "עדכון סטטוס ההתראה נכשל"
+  },
+  "privacyMode": {
+    "title": "מצב פרטיות פעיל",
+    "message": "התראות התנהגותיות אינן זמינות במצב פרטיות."
+  }
+}

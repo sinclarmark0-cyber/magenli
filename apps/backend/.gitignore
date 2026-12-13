@@ -1,0 +1,76 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Compiled output
+dist/
+build/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Prisma
+# Note: schema.prisma and migrations should be tracked
+# Only ignore generated client if it's in a custom location
+
+# WhatsApp Web.js session files and cache
+whatsapp-session/
+whatsapp-sessions/
+whatsapp-session-dev/
+whatsapp-sessions-dev/
+*.session
+*.session.json
+.wwebjs_cache/
+.wwebjs_auth/
+
+# Puppeteer
+.local-chromium/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Testing
+coverage/
+.nyc_output/
+*.lcov
+
+# IDE and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# AWS
+.aws-sam/
+
+# Debug
+.vscode-test/
+apps/backend/whatsapp-sessions/*

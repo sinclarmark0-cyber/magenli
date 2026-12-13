@@ -1,0 +1,92 @@
+{
+  "title": "תובנות",
+  "subtitle": "ניתוח שיחות מבוסס בינה מלאכותית",
+  "chat": "צ'אט",
+  "lastUpdated": "עודכן לאחרונה",
+  "never": "אף פעם",
+  "noInsights": "עדיין אין תובנות",
+  "noInsightsDescription": "תובנות יופיעו כאן לאחר שהשיחות שלך ינותחו.",
+  "noInsightsHint": "צ'אטים חדשים מנותחים אוטומטית ברקע.",
+  "loadError": "טעינת תובנות נכשלה. אנא נסה שוב מאוחר יותר.",
+  "sentimentDistribution": "התפלגות סנטימנט",
+  "positive": "חיובי",
+  "neutral": "ניטרלי",
+  "negative": "שלילי",
+  "topics": "נושאים",
+  "relationshipSummary": "סיכום יחסים",
+  "relationshipType": "סוג יחסים",
+  "communicationPattern": "דפוס תקשורת",
+  "avgResponseTime": "זמן תגובה ממוצע",
+  "messageBalance": "איזון הודעות",
+  "note": "הערה",
+  "user": "משתמש",
+  "contact": "איש קשר",
+  "minutes": "דקות",
+  "noSentimentData": "אין נתוני סנטימנט",
+  "messageCount_one": "הודעה {{count}}",
+  "messageCount_other": "{{count}} הודעות",
+  "sentiment": {
+    "score": "ציון סנטימנט",
+    "positive": "חיובי",
+    "neutral": "ניטרלי",
+    "negative": "שלילי",
+    "veryPositive": "חיובי מאוד",
+    "veryNegative": "שלילי מאוד",
+    "tooltip": "{{label}} • ציון: {{score}}",
+    "tooltipWithTrend": "{{label}} • ציון: {{score}} • מגמה: {{trend}}"
+  },
+  "trend": {
+    "title": "מגמה",
+    "improving": "משתפר",
+    "stable": "יציב",
+    "declining": "יורד"
+  },
+  "viewNegativeMessages": "צפה בהודעות שהשפיעו על המגמה השלילית",
+  "generate": {
+    "button": "צור תובנות",
+    "loading": "מייצר...",
+    "success": "יצירת תובנות החלה",
+    "error": "יצירת תובנות נכשלה"
+  },
+  "disabled": {
+    "title": "תובנות מושבתות",
+    "message": "הפעל תובנות בהגדרות כדי לנתח את השיחות שלך.",
+    "enableButton": "הפעל בהגדרות"
+  },
+  "privacyMode": {
+    "title": "תובנות לא זמינות",
+    "message": "תובנות מושבתות כאשר מצב פרטיות פעיל."
+  },
+  "refresh": {
+    "button": "רענן",
+    "loading": "מרענן...",
+    "success": "הרענון החל",
+    "error": "רענון התובנות נכשל"
+  },
+  "updatedAgo": "עודכן {{time}}",
+  "relativeUpdated": {
+    "lessThanMinute": "עודכן לפני רגע",
+    "minutesHe": "עודכן לפני {{count}} דקות",
+    "hoursHe": "עודכן לפני {{count}} שעות",
+    "daysHe": "עודכן לפני {{count}} ימים"
+  },
+  "relationshipTypes": {
+    "supportive": "תומך",
+    "hostile": "עוין",
+    "neutral": "ניטרלי",
+    "mixed": "מעורב",
+    "professional": "מקצועי",
+    "personal": "אישי"
+  },
+  "communicationPatterns": {
+    "balanced": "מאוזן",
+    "dominant": "דומיננטי",
+    "passive": "פסיבי",
+    "intermittent": "מתפרץ"
+  },
+  "topicHints": {
+    "general_check_in": "שאילת שלום כללית",
+    "location": "מיקום",
+    "safety": "בטיחות"
+  }
+}

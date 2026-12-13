@@ -1,0 +1,120 @@
+services:
+  # Caddy reverse proxy for development (HTTP only)
+  caddy-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.caddy.dev
+    container_name: magenli-caddy-dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"  # Local development proxy
+    volumes:
+      - ./Caddyfile.dev:/etc/caddy/Caddyfile:ro
+    networks:
+      - dev-network
+    depends_on:
+      - backend-dev
+      - frontend-dev
+
+  # Backend API with hot-reload
+  backend-dev:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile.dev
+    container_name: magenli-backend-dev
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env.dev
+    ports:
+      - "3001:3000"  # Expose for direct access (host:container)
+      - "9229:9229"  # Node.js debugger
+    volumes:
+      # Source code for hot-reload
+      - ./apps/backend/src:/app/apps/backend/src:ro
+      - ./apps/backend/prisma:/app/apps/backend/prisma:ro
+      - ./packages/shared/src:/app/packages/shared/src:ro
+      - ./packages/shared/dist:/app/packages/shared/dist:ro
+      # Persistent data volumes (survive rebuild/restart)
+      - ./docker-data/db:/data
+      - ./docker-data/media:/app/media
+      - ./docker-data/baileys-auth:/app/baileys-auth
+      - ./docker-data/logs/backend-dev:/app/apps/backend/logs
+      # Note: NOT mounting node_modules - using the ones built in the image
+    networks:
+      - dev-network
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true  # For file watching in Docker
+      - BAILEYS_AUTH_DIR=/app/baileys-auth
+    command: >
+      sh -c "cd /app/apps/backend &&
+             pnpm exec prisma migrate deploy 2>&1 &&
+             echo '[backend-dev] Migrations applied.' &&
+             cd /app &&
+             pnpm --filter @magenli/backend dev"
+
+  # Background worker with hot-reload
+  worker-dev:
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile.dev
+    container_name: magenli-worker-dev
+    restart: unless-stopped
+    env_file:
+      - .env.dev
+    volumes:
+      # Source code for hot-reload
+      - ./apps/worker/src:/app/apps/worker/src:ro
+      - ./apps/worker/prisma:/app/apps/worker/prisma:ro
+      - ./packages/shared/src:/app/packages/shared/src:ro
+      - ./packages/shared/dist:/app/packages/shared/dist:ro
+      # Persistent data volumes (survive rebuild/restart)
+      - ./docker-data/db:/data
+      - ./docker-data/media:/app/media:ro
+      - ./docker-data/temp:/app/temp
+      # Note: NOT mounting node_modules - using the ones built in the image
+    networks:
+      - dev-network
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true
+    command: ["pnpm", "--filter", "@magenli/worker", "dev"]
+
+  # Frontend with Vite dev server
+  frontend-dev:
+    build:
+      context: .
+      dockerfile: apps/frontend/Dockerfile.dev
+    container_name: magenli-frontend-dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5173:5173"  # Vite dev server
+    volumes:
+      # Source code for hot-reload
+      - ./apps/frontend/src:/app/apps/frontend/src:ro
+      - ./apps/frontend/public:/app/apps/frontend/public:ro
+      - ./apps/frontend/index.html:/app/apps/frontend/index.html:ro
+      - ./apps/frontend/vite.config.ts:/app/apps/frontend/vite.config.ts:ro
+      - ./apps/frontend/tsconfig.json:/app/apps/frontend/tsconfig.json:ro
+      - ./packages/shared/src:/app/packages/shared/src:ro
+      - ./packages/shared/dist:/app/packages/shared/dist:ro
+      # Note: NOT mounting node_modules - using the ones built in the image
+    networks:
+      - dev-network
+    environment:
+      - NODE_ENV=development
+      - VITE_API_URL=http://localhost:8080/api
+    command: ["pnpm", "--filter", "@magenli/frontend", "exec", "vite", "--host", "0.0.0.0"]
+
+networks:
+  dev-network:
+    driver: bridge
+
+# Persistent data uses bind mounts to ./docker-data/
+# This ensures data survives container rebuilds and restarts:
+#   ./docker-data/db/          → SQLite databases (app.db, queue.db)
+#   ./docker-data/baileys-auth/ → WhatsApp session files per account
+#   ./docker-data/media/       → Downloaded media files
+#   ./docker-data/temp/        → Worker temp files
+#   ./docker-data/logs/        → Application logs

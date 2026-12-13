@@ -1,0 +1,61 @@
+{
+  "add": {
+    "welcomeTitle": "Welcome to Magenli",
+    "welcomeSubtitle": "Let's get started by linking your child's WhatsApp account. You can monitor multiple children by adding more accounts later.",
+    "title": "Add Your Child's WhatsApp",
+    "firstAccountDescription": "Choose a name for your child's account (e.g., \"Noam\" or \"Yael\"). This helps you identify which WhatsApp account you are monitoring.",
+    "additionalAccountDescription": "Enter your child's name so you know whose WhatsApp this is. You can connect it to WhatsApp in the next step.",
+    "accountName": "Your child's name",
+    "accountNamePlaceholder": "e.g., Noam, Yael",
+    "accountNameRequired": "Please enter a name",
+    "accountCountOfMax": "Account {{current}} of {{max}}",
+    "createError": "Failed to create account. Please try again.",
+    "cancel": "Cancel",
+    "creating": "Creating...",
+    "getStarted": "Get Started",
+    "continueToSetup": "Continue to Setup",
+    "existingAccountsInfo": "You already have {{count}} account. You can manage them from the account selector dropdown.",
+    "existingAccountsInfo_plural": "You already have {{count}} accounts. You can manage them from the account selector dropdown."
+  },
+  "limit": {
+    "maxAccountsReached": "You have reached the maximum limit of 3 accounts.",
+    "deleteToAddMore": "Please delete an existing account before adding a new one.",
+    "manageAccounts": "Manage Accounts"
+  },
+  "manage": {
+    "title": "Manage Accounts",
+    "subtitle": "Manage your WhatsApp accounts",
+    "addAccount": "Add Account",
+    "maxAccounts": "Max 3 accounts",
+    "accountLimitInfo": "{{current}} of {{max}} accounts used",
+    "selected": "Selected",
+    "connectedWith": "Connected: {{phoneNumber}}",
+    "notConnected": "Not connected to WhatsApp",
+    "connected": "Connected",
+    "disconnected": "Disconnected",
+    "connecting": "Connecting...",
+    "needsSetup": "Needs Setup",
+    "selectAccount": "Select",
+    "setupWhatsApp": "Setup WhatsApp Connection",
+    "reconnect": "Reconnect",
+    "deleteAccount": "Delete Account",
+    "backToDashboard": "Back to Dashboard",
+    "noAccounts": "You don't have any WhatsApp accounts yet.",
+    "createFirstAccount": "Create your first account to get started",
+    "createAccount": "Add Your First Account",
+    "deleteDialog": {
+      "title": "Delete Account?",
+      "content": "Are you sure you want to delete \"{{name}}\"? This will permanently remove:",
+      "points": [
+        "All messages from this account",
+        "All detection records",
+        "All settings for this account",
+        "The WhatsApp connection"
+      ],
+      "warning": "This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "deleting": "Deleting..."
+    }
+  }
+}

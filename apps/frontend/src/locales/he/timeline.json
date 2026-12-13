@@ -1,0 +1,60 @@
+{
+  "riskChart": {
+    "title": "התקדמות סיכון",
+    "subtitle": "מעקב אחר שינויי רמות סיכון לאורך זמן",
+    "riskScore": "ציון סיכון",
+    "sentiment": "רגש",
+    "alertDetected": "התראה",
+    "detectionFound": "זיהוי",
+    "expand": "הרחב תרשים",
+    "error": "נכשל בטעינת נתוני סיכון",
+    "vsLastPeriod": "מול תקופה קודמת"
+  },
+  "timeline": {
+    "title": "ציר זמן",
+    "noData": "אין נתוני ציר זמן זמינים",
+    "loading": "טוען ציר זמן...",
+    "firstMessage": "הודעה ראשונה",
+    "detection": "זיהוי",
+    "alert": "התראת התנהגות",
+    "anomaly": "אנומליה זוהתה"
+  },
+  "anomalyTypes": {
+    "SUDDEN_TONE_CHANGE": "שינוי טון פתאומי",
+    "MESSAGE_SPIKE": "עלייה חדה בהודעות",
+    "LATE_NIGHT_PATTERN": "הודעות בשעות לילה",
+    "SENTIMENT_DROP": "ירידה ברגש",
+    "RISK_SPIKE": "עלייה חדה בסיכון"
+  },
+  "trends": {
+    "increasing": "עולה",
+    "decreasing": "יורד",
+    "stable": "יציב"
+  },
+  "comparison": {
+    "title": "השווה אנשי קשר",
+    "subtitle": "השוואת סיכונים זה לצד זה",
+    "addContact": "הוסף איש קשר להשוואה",
+    "avgRisk": "ממוצע סיכון",
+    "detectionRate": "שיעור זיהוי",
+    "sentimentTrend": "מגמת רגש",
+    "messages": "הודעות",
+    "detections": "זיהויים"
+  },
+  "topRisk": {
+    "title": "מגמות סיכון",
+    "subtitle": "אנשי קשר עם סיכון עולה",
+    "viewAll": "צפה בכל צירי הזמן",
+    "noContacts": "אין נתוני סיכון זמינים"
+  },
+  "context": {
+    "title": "הקשר הודעות",
+    "viewFullChat": "צפה בשיחה מלאה",
+    "reasoning": "נימוקי AI"
+  },
+  "actions": {
+    "refresh": "רענן תמונות מצב",
+    "acknowledge": "אשר",
+    "dismiss": "סגור"
+  }
+}

@@ -1,0 +1,242 @@
+name: Build & Push Docker Image
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'apps/backend/**'
+      - 'apps/worker/**'
+      - 'apps/frontend/**'
+      - 'packages/shared/**'
+      - 'Dockerfile.prod'
+      - 'docker-compose.prod.yml'
+      - 'docker-compose.staging.yml'
+      - 'Caddyfile.staging'
+      - 'scripts/**'
+      - '.github/workflows/build-and-push.yml'
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  # ============================================================
+  # Job 1: Install & Compile
+  # ============================================================
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Install packages
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate Prisma schema sync
+        run: bash ./scripts/validate-schema-sync.sh
+
+      - name: Generate Prisma clients
+        run: |
+          cd apps/backend && pnpm exec prisma generate
+          cd ../worker   && pnpm exec prisma generate
+
+      - name: Compile shared package
+        run: pnpm --filter '@magenli/shared' build
+
+      - name: Compile backend
+        run: pnpm --filter '@magenli/backend' build
+
+      - name: Compile worker
+        run: pnpm --filter '@magenli/worker' build
+
+      - name: Create frontend production env
+        run: echo "VITE_API_URL=/api" > apps/frontend/.env.production
+
+      - name: Compile frontend
+        run: pnpm --filter '@magenli/frontend' build
+
+      - name: Verify build outputs
+        run: |
+          echo "Verifying dist directories..."
+          for dir in packages/shared/dist apps/backend/dist apps/worker/dist apps/frontend/dist; do
+            if [ ! -d "$dir" ]; then
+              echo "❌ Missing: $dir"
+              exit 1
+            fi
+            echo "✅ OK: $dir"
+          done
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          retention-days: 1
+          path: |
+            packages/shared/dist
+            apps/backend/dist
+            apps/worker/dist
+            apps/frontend/dist
+
+  # ============================================================
+  # Job 2: Run Tests
+  # ============================================================
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Install packages
+        run: pnpm install --frozen-lockfile
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: build-artifacts
+
+      - name: Generate Prisma clients
+        run: |
+          cd apps/backend && pnpm exec prisma generate
+          cd ../worker   && pnpm exec prisma generate
+
+      - name: Run backend tests
+        run: pnpm --filter '@magenli/backend' test --passWithNoTests
+
+      - name: Run worker tests
+        run: pnpm --filter '@magenli/worker' test --passWithNoTests
+
+      - name: Run frontend tests
+        run: pnpm --filter '@magenli/frontend' test --passWithNoTests
+
+  # ============================================================
+  # Job 3: Build & Push Docker Image
+  # ============================================================
+  docker:
+    name: Docker Image
+    runs-on: ubuntu-latest
+    needs: test
+    permissions:
+      contents: write # needed to commit the patch version bump
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: build-artifacts
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Install packages
+        run: pnpm install --frozen-lockfile
+
+      - name: Bump patch version
+        id: version
+        run: |
+          node -e "const fs=require('fs'); const p=JSON.parse(fs.readFileSync('package.json')); const parts=p.version.split('.'); parts[2]=String(parseInt(parts[2],10)+1); p.version=parts.join('.'); fs.writeFileSync('package.json', JSON.stringify(p,null,2)+'\n');"
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=v${VERSION}" >> $GITHUB_OUTPUT
+          echo "Image version: v${VERSION}"
+
+      - name: Generate Prisma clients
+        run: |
+          cd apps/backend && pnpm exec prisma generate
+          cd ../worker   && pnpm exec prisma generate
+
+      - name: Rebuild frontend with bumped version
+        run: |
+          echo "VITE_API_URL=/api" > apps/frontend/.env.production
+          pnpm --filter '@magenli/frontend' build
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate image tags and labels
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=raw,value=latest
+            type=raw,value=${{ steps.version.outputs.version }}
+            type=sha,prefix=sha-,format=short
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile.prod
+          push: false
+          load: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Push image to GitHub Packages
+        run: |
+          echo "Pushing image tags to ghcr.io:"
+          while IFS= read -r tag; do
+            [ -z "$tag" ] && continue
+            echo "  → $tag"
+            docker push "$tag"
+          done <<< "${{ steps.meta.outputs.tags }}"
+
+      - name: Commit version bump
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add package.json
+          git commit -m "chore(release): bump version to ${{ steps.version.outputs.version }} [skip ci]"
+          # Rebase onto any commits pushed while this job was building, then push
+          git pull --rebase origin ${{ github.ref_name }}
+          git push
+
+      - name: Summary
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "### Docker image pushed" >> $GITHUB_STEP_SUMMARY
+          echo "- \`latest\`" >> $GITHUB_STEP_SUMMARY
+          echo "- \`v${VERSION}\`" >> $GITHUB_STEP_SUMMARY
+          echo "- \`sha-$(echo ${{ github.sha }} | cut -c1-7)\`" >> $GITHUB_STEP_SUMMARY

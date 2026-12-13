@@ -1,0 +1,56 @@
+{
+  "title": "Аналитика",
+  "subtitle": "Подробная статистика и тренды обнаружения опасного контента",
+  "loadError": "Не удалось загрузить данные аналитики. Попробуйте позже.",
+  "noData": "Данных пока нет. Начните мониторинг, чтобы увидеть аналитику.",
+  "dateRange": {
+    "7d": "За 7 дней",
+    "30d": "За 30 дней",
+    "90d": "За 90 дней"
+  },
+  "charts": {
+    "messagesByType": "Сообщения по типу",
+    "detectionsByCategory": "Обнаружения по категории",
+    "detectionsOverTime": "Обнаружения во времени",
+    "messagesTrend": "Тренд сообщений"
+  },
+  "metrics": {
+    "avgConfidence": "Средняя уверенность",
+    "activeCategories": "Активные категории",
+    "daysTracked": "Дней отслеживания",
+    "userFeedback": "Отзывы пользователя",
+    "totalMessages": "Всего сообщений",
+    "totalDetections": "Всего обнаружений",
+    "detectionRate": "Частота обнаружений",
+    "mostActiveChat": "Самый активный чат",
+    "topCategory": "Главная категория"
+  },
+  "legend": {
+    "messages": "Сообщения",
+    "detections": "Обнаружения",
+    "harmful": "Опасные",
+    "benign": "Безопасные"
+  },
+  "categoryChart": {
+    "title": "Обнаружения по категории",
+    "subtitle": "Разбивка типов опасного контента",
+    "totalDetections": "Всего обнаружений",
+    "avgConfidence": "Средняя уверенность %",
+    "categories": {
+      "THREATS_VIOLENCE": "Угрозы/Насилие",
+      "HARASSMENT": "Травля",
+      "HATE_SPEECH": "Язык вражды",
+      "SEXUAL_CONTENT": "Сексуальный контент",
+      "SELF_HARM": "Самоповреждение",
+      "PROFANITY": "Нецензурная лексика",
+      "RUDE_DISRESPECTFUL": "Грубость/Неуважение",
+      "POLL": "Обнаружение опросов"
+    }
+  },
+  "trendChart": {
+    "title": "Тренд обнаружений",
+    "subtitle": "Ежедневный мониторинг опасного контента",
+    "detections": "Обнаружения",
+    "avgConfidence": "Средняя уверенность %"
+  }
+}

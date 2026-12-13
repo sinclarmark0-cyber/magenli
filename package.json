@@ -1,0 +1,60 @@
+{
+  "name": "@magenli/source",
+  "version": "0.1.52",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0",
+    "pnpm": ">=8.0.0"
+  },
+  "scripts": {
+    "predev": "./scripts/validate-schema-sync.sh",
+    "dev": "pnpm --parallel -r --filter './apps/*' dev",
+    "dev:frontend": "pnpm --filter '@magenli/frontend' dev",
+    "predev:backend": "./scripts/validate-schema-sync.sh",
+    "dev:backend": "pnpm --filter '@magenli/backend' dev",
+    "predev:worker": "./scripts/validate-schema-sync.sh",
+    "dev:worker": "pnpm --filter '@magenli/worker' dev",
+    "prebuild": "./scripts/validate-schema-sync.sh",
+    "build": "pnpm --filter '@magenli/shared' build && pnpm -r --filter './apps/*' build",
+    "build:frontend": "pnpm --filter '@magenli/frontend' build",
+    "prebuild:backend": "./scripts/validate-schema-sync.sh",
+    "build:backend": "pnpm --filter '@magenli/backend' build",
+    "prebuild:worker": "./scripts/validate-schema-sync.sh",
+    "build:worker": "pnpm --filter '@magenli/worker' build",
+    "start": "pnpm --filter '@magenli/backend' start",
+    "start:frontend": "pnpm --filter '@magenli/frontend' preview",
+    "start:backend": "pnpm --filter '@magenli/backend' start",
+    "start:worker": "pnpm --filter '@magenli/worker' start",
+    "prisma:validate-sync": "./scripts/validate-schema-sync.sh",
+    "prisma:sync": "./scripts/sync-prisma-schemas.sh",
+    "prisma:generate": "pnpm --filter '@magenli/backend' prisma:generate && pnpm --filter '@magenli/worker' prisma:generate",
+    "prisma:migrate:dev": "pnpm --filter '@magenli/backend' prisma migrate dev && pnpm --filter '@magenli/worker' prisma migrate dev",
+    "prisma:migrate:deploy": "pnpm --filter '@magenli/backend' prisma migrate deploy && pnpm --filter '@magenli/worker' prisma migrate deploy",
+    "prisma:migrate:reset": "pnpm --filter '@magenli/backend' prisma migrate reset --force && pnpm --filter '@magenli/worker' prisma migrate reset --force",
+    "prisma:studio": "pnpm --filter '@magenli/backend' prisma:studio",
+    "tilt:up": "tilt up",
+    "tilt:down": "tilt down",
+    "docker:dev": "./scripts/docker-dev-up.sh",
+    "docker:dev:rebuild": "docker compose -f docker-compose.dev.yml down && docker compose -f docker-compose.dev.yml build --no-cache && docker compose -f docker-compose.dev.yml up -d",
+    "docker:dev:logs:backend": "docker compose -f docker-compose.dev.yml logs -f backend-dev",
+    "docker:dev:logs:worker": "docker compose -f docker-compose.dev.yml logs -f worker-dev",
+    "docker:dev:stop": "./scripts/docker-dev-down.sh",
+    "docker:prod:logs": "docker compose -f docker-compose.prod.yml logs -f app",
+    "docker:prod:logs:backend": "pnpm run docker:prod:logs 2>&1 | grep -i backend",
+    "docker:prod:logs:worker": "pnpm run docker:prod:logs 2>&1 | grep -i worker",
+    "docker:prod:logs:caddy": "pnpm run docker:prod:logs 2>&1 | grep -i caddy"
+  },
+  "private": true,
+  "devDependencies": {
+    "@nx/js": "22.0.3",
+    "@nx/workspace": "22.0.3",
+    "nx": "22.0.3"
+  },
+  "packageManager": "pnpm@10.14.0+sha512.ad27a79641b49c3e481a16a805baa71817a04bbe06a38d17e60e2eaee83f6a146c6a688125f5792e48dd5ba30e7da52a5cda4c3992b9ccf333f9ce223af84748",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "baileys",
+      "better-sqlite3"
+    ]
+  }
+}

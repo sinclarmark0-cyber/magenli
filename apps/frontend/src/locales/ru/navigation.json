@@ -1,0 +1,20 @@
+{
+  "appName": "Magenli",
+  "appNameShort": "Magenli",
+  "dashboard": "Главная",
+  "messages": "Сообщения",
+  "detections": "Обнаружения",
+  "analytics": "Аналитика",
+  "usage": "Использование",
+  "whatsapp": "WhatsApp",
+  "settings": "Настройки",
+  "chatInsights": "Анализ чатов",
+  "behavioralAlerts": "Поведенческие оповещения",
+  "privacyMonitor": "Монитор приватности",
+  "signOut": "Выйти",
+  "changeLanguage": "Изменить язык",
+  "privacyMode": "Режим приватности",
+  "openMenu": "Открыть меню",
+  "accountMenu": "Меню аккаунта",
+  "createAccountToStart": "Создайте аккаунт, чтобы начать"
+}

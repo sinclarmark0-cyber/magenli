@@ -1,0 +1,45 @@
+# Caddyfile for Development
+# HTTP only, no HTTPS
+
+{
+    # Global options
+    admin off
+    auto_https off  # Disable automatic HTTPS for dev
+}
+
+:80 {
+    # Reverse proxy for backend API
+    handle /api/* {
+        reverse_proxy backend-dev:3000 {
+            # WebSocket support for Socket.IO
+            header_up Upgrade {http.request.header.Upgrade}
+            header_up Connection {http.request.header.Connection}
+            
+            # Forward real client IP
+            header_up X-Real-IP {remote_host}
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+        }
+    }
+
+    # Proxy to Vite dev server for frontend
+    handle {
+        reverse_proxy frontend-dev:5173 {
+            # WebSocket support for Vite HMR
+            header_up Upgrade {http.request.header.Upgrade}
+            header_up Connection {http.request.header.Connection}
+        }
+    }
+
+    # Health check endpoint
+    handle /caddy-health {
+        respond "healthy (dev)" 200
+    }
+
+    # Logging
+    log {
+        output stdout
+        format console
+        level DEBUG
+    }
+}

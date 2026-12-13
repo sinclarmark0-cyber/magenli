@@ -1,0 +1,95 @@
+{
+  "title": "Insights",
+  "subtitle": "AI-powered analysis of your conversations",
+  "chat": "Chat",
+  "lastUpdated": "Last updated",
+  "never": "Never",
+  "noInsights": "No insights yet",
+  "noInsightsDescription": "Insights will appear here once your conversations are analyzed.",
+  "noInsightsHint": "New chats are analyzed automatically in the background.",
+  "loadError": "Failed to load insights. Please try again later.",
+  "sentimentDistribution": "Sentiment Distribution",
+  "positive": "Positive",
+  "neutral": "Neutral",
+  "negative": "Negative",
+  "topics": "Topics",
+  "relationshipSummary": "Relationship Summary",
+  "relationshipType": "Relationship Type",
+  "communicationPattern": "Communication Pattern",
+  "avgResponseTime": "Avg Response Time",
+  "messageBalance": "Message Balance",
+  "note": "Note",
+  "user": "User",
+  "contact": "Contact",
+  "minutes": "minutes",
+  "noSentimentData": "No sentiment data",
+  "messageCount_one": "{{count}} message",
+  "messageCount_other": "{{count}} messages",
+  "sentiment": {
+    "score": "Sentiment Score",
+    "positive": "Positive",
+    "neutral": "Neutral",
+    "negative": "Negative",
+    "veryPositive": "Very Positive",
+    "veryNegative": "Very Negative",
+    "tooltip": "{{label}} • Score: {{score}}",
+    "tooltipWithTrend": "{{label}} • Score: {{score}} • Trend: {{trend}}"
+  },
+  "trend": {
+    "title": "Trend",
+    "improving": "Improving",
+    "stable": "Stable",
+    "declining": "Declining"
+  },
+  "viewNegativeMessages": "View messages that impacted this trend",
+  "generate": {
+    "button": "Generate Insights",
+    "loading": "Generating...",
+    "success": "Insights generation started",
+    "error": "Failed to generate insights"
+  },
+  "disabled": {
+    "title": "Insights Disabled",
+    "message": "Enable insights in settings to analyze your conversations.",
+    "enableButton": "Enable in Settings"
+  },
+  "privacyMode": {
+    "title": "Insights Unavailable",
+    "message": "Insights are disabled while Privacy Mode is active."
+  },
+  "refresh": {
+    "button": "Refresh",
+    "loading": "Refreshing...",
+    "success": "Refresh started",
+    "error": "Failed to refresh insights"
+  },
+  "updatedAgo": "Updated {{time}}",
+  "relativeUpdated": {
+    "lessThanMinute": "Updated just now",
+    "minutes_one": "Updated {{count}} minute ago",
+    "minutes_other": "Updated {{count}} minutes ago",
+    "hours_one": "Updated {{count}} hour ago",
+    "hours_other": "Updated {{count}} hours ago",
+    "days_one": "Updated {{count}} day ago",
+    "days_other": "Updated {{count}} days ago"
+  },
+  "relationshipTypes": {
+    "supportive": "Supportive",
+    "hostile": "Hostile",
+    "neutral": "Neutral",
+    "mixed": "Mixed",
+    "professional": "Professional",
+    "personal": "Personal"
+  },
+  "communicationPatterns": {
+    "balanced": "Balanced",
+    "dominant": "Dominant",
+    "passive": "Passive",
+    "intermittent": "Intermittent"
+  },
+  "topicHints": {
+    "general_check_in": "General check-in",
+    "location": "Location",
+    "safety": "Safety"
+  }
+}

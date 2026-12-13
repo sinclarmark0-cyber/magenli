@@ -1,0 +1,60 @@
+{
+  "riskChart": {
+    "title": "Risk Progression",
+    "subtitle": "Track how risk levels change over time",
+    "riskScore": "Risk Score",
+    "sentiment": "Sentiment",
+    "alertDetected": "Alert",
+    "detectionFound": "Detection",
+    "expand": "Expand chart",
+    "error": "Failed to load risk data",
+    "vsLastPeriod": "vs previous period"
+  },
+  "timeline": {
+    "title": "Timeline",
+    "noData": "No timeline data available",
+    "loading": "Loading timeline...",
+    "firstMessage": "First message",
+    "detection": "Detection",
+    "alert": "Behavioral alert",
+    "anomaly": "Anomaly detected"
+  },
+  "anomalyTypes": {
+    "SUDDEN_TONE_CHANGE": "Sudden tone change",
+    "MESSAGE_SPIKE": "Message spike",
+    "LATE_NIGHT_PATTERN": "Late night messages",
+    "SENTIMENT_DROP": "Sentiment drop",
+    "RISK_SPIKE": "Risk spike"
+  },
+  "trends": {
+    "increasing": "Increasing",
+    "decreasing": "Decreasing",
+    "stable": "Stable"
+  },
+  "comparison": {
+    "title": "Compare Contacts",
+    "subtitle": "Side-by-side risk comparison",
+    "addContact": "Add contact to compare",
+    "avgRisk": "Avg Risk",
+    "detectionRate": "Detection Rate",
+    "sentimentTrend": "Sentiment Trend",
+    "messages": "Messages",
+    "detections": "Detections"
+  },
+  "topRisk": {
+    "title": "Risk Trends",
+    "subtitle": "Contacts with increasing risk",
+    "viewAll": "View all timelines",
+    "noContacts": "No risk data available"
+  },
+  "context": {
+    "title": "Message Context",
+    "viewFullChat": "View full chat",
+    "reasoning": "AI Reasoning"
+  },
+  "actions": {
+    "refresh": "Refresh snapshots",
+    "acknowledge": "Acknowledge",
+    "dismiss": "Dismiss"
+  }
+}

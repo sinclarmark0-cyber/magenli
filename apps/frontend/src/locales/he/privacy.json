@@ -1,0 +1,37 @@
+{
+  "title": "צג פרטיות",
+  "loadError": "טעינת תוכן מזיק נכשלה. אנא נסה שוב מאוחר יותר.",
+  "banner": {
+    "title": "מצב פרטיות פעיל",
+    "description": "מוצגות רק הודעות עם זיהוי תוכן מזיק. הודעות לא מזיקות נמחקות אוטומטית לאחר ניתוח.",
+    "changeSettings": "שנה הגדרות"
+  },
+  "stats": {
+    "totalHarmful": "סה\"כ מזיק",
+    "highConfidence": "ודאות גבוהה",
+    "avgConfidence": "ודאות ממוצעת",
+    "thisPage": "בדף זה"
+  },
+  "filters": {
+    "filterByCategory": "סנן לפי קטגוריה",
+    "allCategories": "כל הקטגוריות"
+  },
+  "categories": {
+    "THREATS_VIOLENCE": "איומים אלימות",
+    "HARASSMENT": "הטרדה",
+    "HATE_SPEECH": "דיבור שנאה",
+    "SEXUAL_CONTENT": "תוכן מיני",
+    "SELF_HARM": "פגיעה עצמית",
+    "PROFANITY": "גסויות/קללות",
+    "RUDE_DISRESPECTFUL": "גסות/חוסר כבוד"
+  },
+  "content": {
+    "noHarmful": "לא זוהה תוכן מזיק",
+    "selectDifferent": "נסה לבחור קטגוריה אחרת",
+    "allSafe": "כל ההודעות נראות בטוחות",
+    "content": "תוכן",
+    "detectionReasoning": "נימוק הזיהוי",
+    "unknown": "לא ידוע",
+    "in": "ב"
+  }
+}

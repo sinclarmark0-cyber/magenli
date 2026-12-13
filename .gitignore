@@ -1,0 +1,205 @@
+# See https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# compiled output
+dist
+tmp
+out-tsc
+
+# dependencies
+node_modules
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# IDE - VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# misc
+__pycache__/
+*.pyc
+/.sass-cache
+/connect.lock
+/coverage
+/libpeerconnection.log
+npm-debug.log
+yarn-error.log
+testem.log
+/typings
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# Claude Code environment scripts
+claude_code_zai_env.sh
+
+# Local media storage
+media/
+apps/backend/media/
+temp/
+
+# SQLite databases and related files
+*.db
+*.db-shm
+*.db-wal
+*.db.backup.*
+*.db.backup-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+apps/backend/data/
+apps/worker/data/
+apps/worker/backend/data/
+
+# WhatsApp session files (Baileys auth state)
+whatsapp-sessions*/
+baileys-auth*/
+apps/backend/whatsapp-sessions*/
+apps/backend/baileys-auth*/
+
+.nx/cache
+.nx/workspace-data
+.cursor/rules/nx-rules.mdc
+
+# Environment variables (sensitive)
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+*.env
+.env.*
+# Allow example files
+!.env.example
+!.env.*.example
+!.env.server.example
+# Docker environment (allow example, ignore actual)
+.env.docker
+!.env.docker.example
+/envs/
+
+# Local credentials and certificates
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Deployment artifacts (generated, contains sensitive data)
+deployment-package/
+magenli-*.tar.gz
+magenli-app-secrets.tar.gz
+
+# Public GitHub automation
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/build-and-push.yml
+
+# Local operations and hosting scripts
+/scripts/*
+!/scripts/README.md
+!/scripts/docker-dev-up.sh
+!/scripts/docker-dev-down.sh
+!/scripts/start-prod.sh
+!/scripts/sync-prisma-schemas.sh
+!/scripts/validate-schema-sync.sh
+schema.prisma.backup.*
+
+.cursor/mcp.json
+code
+vscode-cli.tar.gz
+.qwen/settings.json
+
+# Shared data directory (exclude all except .gitkeep)
+/data/*
+!/data/.gitkeep
+
+# Docker dev persistent data (databases, sessions, media)
+docker-data/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+dev-debug.log
+# Dependency directories
+node_modules/
+# Environment variables
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+# OS specific
+
+# opencode
+opencode.json
+
+# MCP configuration
+.mcp.json
+
+# AI history folders
+.history/
+.kilocode/
+.kilocodemodes
+.mimocode/
+/.remember/
+/.superpowers/
+/.taskmaster/
+/.qwen/
+/.impeccable/
+
+# Playwright / browser automation (generated during testing)
+.playwright-mcp/
+screenshots/
+trace*.zip
+
+# Local cache
+local_cache/
+
+# Task files
+# tasks.json
+# tasks/ 
+
+# AI-generated documentation (regenerable, not essential)
+DEPLOYMENT_CHECKLIST.md
+DOCKER_COMPARISON.md
+DOCKER_DEPLOYMENT.md
+DOCKER_DEV.md
+DOCKER_DEV_QUICK_START.md
+DOCKER_QUICK_START.md
+DOCKER_SUMMARY.md
+
+.nx/polygraph
+/graph.json
+/.claude/
+
+# Git worktrees
+.worktrees/
+.opencode/
+.agents/
+.codex/
+.cursor/
+
+# AI agent skills (installed via npx skills)
+.agents/skills/
+.mimocode/skills/
+.opencode/skills/

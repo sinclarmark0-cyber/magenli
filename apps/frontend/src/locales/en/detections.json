@@ -1,0 +1,72 @@
+{
+  "title": "Harmful Content Detections",
+  "subtitle": "View and manage detected harmful content",
+  "recentDetections": "Recent Detections",
+  "allClear": "All Clear!",
+  "loadError": "Failed to load detections. Please try again later.",
+  "noDetections": "No detections found",
+  "noDetectionsDescription": "No harmful content has been detected yet. Detections will appear here when messages are flagged.",
+  "noRecentDetections": "No recent detections found. Your conversations are safe.",
+  "inChat": "in",
+  "last7Days": "Last 7 days",
+  "detection": "detection",
+  "detections": "detections",
+  "filters": {
+    "allCategories": "All Categories",
+    "filterByCategory": "Filter by Category",
+    "allChats": "All Chats",
+    "filterByChat": "Filter by Chat",
+    "contacts": "Contacts",
+    "groupChats": "Group Chats"
+  },
+  "table": {
+    "sender": "Sender",
+    "chat": "Chat",
+    "category": "Category",
+    "confidence": "Confidence",
+    "date": "Date"
+  },
+  "categories": {
+    "THREATS_VIOLENCE": "Threats/Violence",
+    "HARASSMENT": "Harassment",
+    "HATE_SPEECH": "Hate Speech",
+    "SEXUAL_CONTENT": "Sexual Content",
+    "SELF_HARM": "Self Harm",
+    "PROFANITY": "Profanity",
+    "RUDE_DISRESPECTFUL": "Rude/Disrespectful",
+    "POLL": "Poll Detection"
+  },
+  "dialog": {
+    "title": "Detection Details",
+    "messageInfo": "Message Information",
+    "detectionInfo": "Detection Information",
+    "status": "Status",
+    "sender": "Sender",
+    "chat": "Chat",
+    "messageType": "Message Type",
+    "timestamp": "Timestamp",
+    "messageContent": "Message Content",
+    "category": "Category",
+    "confidence": "Confidence",
+    "detectedAt": "Detected At",
+    "reasoning": "AI Reasoning",
+    "forwarded": "Forwarded",
+    "forwardedAt": "Forwarded At",
+    "userFeedback": "User Feedback",
+    "feedbackQuestion": "Was this detection correct?",
+    "feedbackCorrect": "Correct",
+    "feedbackIncorrect": "Incorrect",
+    "feedbackSubmitSuccess": "Feedback saved.",
+    "feedbackSubmitError": "Failed to save feedback. Please try again.",
+    "yes": "Yes",
+    "no": "No",
+    "na": "N/A",
+    "unknown": "Unknown",
+    "close": "Close"
+  },
+  "badges": {
+    "group": "Group",
+    "private": "Private",
+    "whatsappDeleted": "Deleted on WhatsApp"
+  }
+}

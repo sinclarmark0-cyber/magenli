@@ -1,0 +1,125 @@
+{
+  "title": "לוח בקרה",
+  "noAccountSelected": "לא נבחר חשבון",
+  "noAccountSelectedDescription": "אנא בחר או הוסף חשבון וואטסאפ באמצעות בורר החשבונות בסרגל הניווט.",
+  "loadError": "טעינת נתוני לוח הבקרה נכשלה. אנא נסה שוב מאוחר יותר.",
+  "hero": {
+    "privacyModeActive": "מצב פרטיות פעיל. מנטר {{count}} זיהויים מזיקים",
+    "monitoring": "שומר הבטיחות שלך מנטר {{count}} הודעות בשיחות הוואטסאפ שלך"
+  },
+  "quickActions": {
+    "viewMessages": "צפה בהודעות",
+    "whatsappSetup": "הגדרת וואטסאפ",
+    "settings": "הגדרות"
+  },
+  "privacyBanner": {
+    "title": "מצב פרטיות פעיל",
+    "description": "רק הודעות מזיקות נשמרות. שיחות לא מזיקות נמחקות אוטומטית.",
+    "viewMonitor": "צפה במוניטור פרטיות"
+  },
+  "pendingAnalysis": {
+    "title": "הודעות ממתינות לניתוח",
+    "description": "{{count}} הודעות ממתינות לניתוח למעלה מ-5 דקות. ייתכן שזה קרה בעקבות מגבלת API או הפרעה בשירות.",
+    "retriggerButton": "נתח מחדש",
+    "retriggering": "מוסיף לתור...",
+    "retriggerSuccess": "{{count}} הודעות נוספו בהצלחה לתור לניתוח מחדש",
+    "retriggerError": "הפעלת הניתוח מחדש נכשלה. אנא נסה שוב."
+  },
+  "stats": {
+    "totalMessages": "סה\"כ הודעות",
+    "analyzed": "נותחו",
+    "pendingAnalysis": "ממתינות לניתוח",
+    "detections": "זיהויים",
+    "harmfulDetected": "זוהו כמזיקים",
+    "thisWeek": "השבוע",
+    "highConfidence": "ביטחון גבוה",
+    "avgConfidence": "ביטחון ממוצע",
+    "ofTotal": "{{percentage}}% מהסה\"כ",
+    "ofAnalyzed": "{{percentage}}% מהמנותחים",
+    "confidenceThreshold": ">80% ביטחון"
+  },
+  "activeChats": {
+    "title": "הצ'אטים הפעילים ביותר",
+    "personalChats": "צ'אטים אישיים",
+    "groupChats": "קבוצות",
+    "chatCount": "צ'אט {{count}}",
+    "chatCount_plural": "{{count}} צ'אטים",
+    "messageCount": "הודעה {{count}}",
+    "messageCount_plural": "{{count}} הודעות",
+    "summaryTooltip": "קבל סיכום AI (בקרוב)",
+    "period": {
+      "day": "יום אחרון",
+      "week": "שבוע אחרון",
+      "month": "חודש אחרון"
+    },
+    "andMore": "+{{count}} נוספים",
+    "empty": {
+      "personal": "לא נמצאו צ'אטים אישיים לתקופה זו",
+      "group": "לא נמצאו קבוצות לתקופה זו"
+    }
+  },
+  "userInsights": {
+    "title": "תובנות התקשורת שלך",
+    "subtitle": "{{days}} ימים אחרונים",
+    "tabs": {
+      "mood": "מצב רוח",
+      "topics": "נושאים",
+      "sentiment": "רגש",
+      "activity": "פעילות"
+    },
+    "error": "טעינה בטעינת תובנות. נסה שוב מאוחר יותר.",
+    "refresh": "רענן תובנות",
+    "loading": {
+      "title": "מנתחים את התקשורת האחרונה שלך…",
+      "hint": "התהליך אורך בדרך כלל 10–30 שניות"
+    },
+    "mood": {
+      "title": "מצב הרוח שלך",
+      "primary": {
+        "positive": "חיובי",
+        "neutral": "ניטרלי",
+        "negative": "שלילי",
+        "mixed": "מעורב"
+      },
+      "trend": {
+        "improving": "משתפר",
+        "stable": "יציב",
+        "declining": "בירידה"
+      },
+      "scoreLabel": "ציון רגש"
+    },
+    "topics": {
+      "title": "נושאים עיקריים",
+      "empty": "עדיין לא מספיק הודעות לזיהוי נושאים",
+      "messageCount": "הודעה אחת",
+      "messageCount_plural": "{{count}} הודעות"
+    },
+    "sentiment": {
+      "title": "פירוט רגש",
+      "positive": "חיובי",
+      "neutral": "ניטרלי",
+      "negative": "שלילי",
+      "distributionTitle": "חלוקת הודעות"
+    },
+    "activeChats": {
+      "title": "השיחות הפעילות ביותר",
+      "subtitle": "{{count}} שיחות נותחו",
+      "empty": "לא נמצאו שיחות פעילות",
+      "messageCount": "הודעה אחת",
+      "messageCount_plural": "{{count}} הודעות"
+    },
+    "messageBalance": {
+      "title": "איזון התקשורת",
+      "yourMessages": "ההודעות שלך",
+      "contactMessages": "הודעות מאנשי קשר"
+    }
+  },
+  "subscribedChannels": {
+    "title": "ערוצים מנויים",
+    "channelCount": "ערוץ {{count}}",
+    "channelCount_plural": "{{count}} ערוצים",
+    "refresh": "רענן ערוצים",
+    "subscribed": "מנוי",
+    "empty": "לא נמצאו ערוצים מנויים."
+  }
+}

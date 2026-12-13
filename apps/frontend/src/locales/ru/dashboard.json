@@ -1,0 +1,125 @@
+{
+  "title": "Главная",
+  "noAccountSelected": "Аккаунт не выбран",
+  "noAccountSelectedDescription": "Пожалуйста, выберите или добавьте аккаунт WhatsApp с помощью селектора в панели навигации.",
+  "loadError": "Не удалось загрузить статистику. Попробуйте позже.",
+  "hero": {
+    "privacyModeActive": "Режим приватности активен. Отслеживается {{count}} опасных обнаружений",
+    "monitoring": "Защитник отслеживает {{count}} сообщений в ваших чатах WhatsApp"
+  },
+  "quickActions": {
+    "viewMessages": "Сообщения",
+    "whatsappSetup": "Настройка WhatsApp",
+    "settings": "Настройки"
+  },
+  "privacyBanner": {
+    "title": "Режим приватности активен",
+    "description": "Сохраняются только опасные сообщения. Безобидные разговоры автоматически удаляются.",
+    "viewMonitor": "Открыть монитор приватности"
+  },
+  "pendingAnalysis": {
+    "title": "Сообщения ожидают анализа",
+    "description": "{{count}} сообщений ожидают анализа более 5 минут. Это может произойти из-за ограничений API или перебоев в работе сервиса.",
+    "retriggerButton": "Повторный анализ",
+    "retriggering": "Постановка в очередь...",
+    "retriggerSuccess": "Успешно поставлено в очередь {{count}} сообщений для повторного анализа",
+    "retriggerError": "Не удалось запустить повторный анализ. Попробуйте ещё раз."
+  },
+  "stats": {
+    "totalMessages": "Всего сообщений",
+    "analyzed": "Проанализировано",
+    "pendingAnalysis": "Ожидают анализа",
+    "detections": "Обнаружения",
+    "harmfulDetected": "Опасных найдено",
+    "thisWeek": "За эту неделю",
+    "highConfidence": "Высокая точность",
+    "avgConfidence": "Средняя точность",
+    "ofTotal": "{{percentage}}% от общего числа",
+    "ofAnalyzed": "{{percentage}}% от проанализированных",
+    "confidenceThreshold": "точность >80%"
+  },
+  "activeChats": {
+    "title": "Самые активные чаты",
+    "personalChats": "Личные чаты",
+    "groupChats": "Групповые чаты",
+    "chatCount": "{{count}} чат",
+    "chatCount_plural": "{{count}} чатов",
+    "messageCount": "{{count}} сообщение",
+    "messageCount_plural": "{{count}} сообщений",
+    "sentimentScore": "Оценка настроения",
+    "period": {
+      "day": "За день",
+      "week": "За неделю",
+      "month": "За месяц"
+    },
+    "andMore": "+ещё {{count}}",
+    "empty": {
+      "personal": "Личных чатов за этот период не найдено",
+      "group": "Групповых чатов за этот период не найдено"
+    }
+  },
+  "userInsights": {
+    "title": "Ваша аналитика общения",
+    "subtitle": "За последние {{days}} дн.",
+    "tabs": {
+      "mood": "Настроение",
+      "topics": "Темы",
+      "sentiment": "Тональность",
+      "activity": "Активность"
+    },
+    "error": "Не удалось загрузить аналитику. Попробуйте позже.",
+    "refresh": "Обновить аналитику",
+    "loading": {
+      "title": "Анализируем ваше общение…",
+      "hint": "Обычно это занимает 10–30 секунд"
+    },
+    "mood": {
+      "title": "Ваше настроение",
+      "primary": {
+        "positive": "Позитивное",
+        "neutral": "Нейтральное",
+        "negative": "Негативное",
+        "mixed": "Смешанное"
+      },
+      "trend": {
+        "improving": "Улучшается",
+        "stable": "Стабильно",
+        "declining": "Ухудшается"
+      },
+      "scoreLabel": "Оценка настроения"
+    },
+    "topics": {
+      "title": "Основные темы",
+      "empty": "Пока недостаточно сообщений для выделения тем",
+      "messageCount": "{{count}} сообщение",
+      "messageCount_plural": "{{count}} сообщений"
+    },
+    "sentiment": {
+      "title": "Распределение тональности",
+      "positive": "Позитивная",
+      "neutral": "Нейтральная",
+      "negative": "Негативная",
+      "distributionTitle": "Распределение сообщений"
+    },
+    "activeChats": {
+      "title": "Самые активные разговоры",
+      "subtitle": "Проанализировано разговоров: {{count}}",
+      "empty": "Активных разговоров не найдено",
+      "messageCount": "{{count}} сообщение",
+      "messageCount_plural": "{{count}} сообщений"
+    },
+    "messageBalance": {
+      "title": "Баланс общения",
+      "yourMessages": "Ваши сообщения",
+      "contactMessages": "Сообщения от контактов"
+    }
+  },
+  "subscribedChannels": {
+    "title": "Каналы с подпиской",
+    "channelCount": "{{count}} канал",
+    "channelCount_plural": "{{count}} каналов",
+    "refresh": "Обновить каналы",
+    "subscribed": "Подписан",
+    "empty": "Каналов с подпиской не найдено."
+  }
+}

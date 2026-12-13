@@ -1,0 +1,72 @@
+{
+  "title": "Обнаружения опасного контента",
+  "subtitle": "Просмотр и управление обнаруженным опасным контентом",
+  "recentDetections": "Недавние обнаружения",
+  "allClear": "Всё чисто!",
+  "loadError": "Не удалось загрузить обнаружения. Попробуйте позже.",
+  "noDetections": "Обнаружений не найдено",
+  "noDetectionsDescription": "Опасный контент пока не обнаружен. Обнаружения появятся здесь, когда сообщения будут помечены.",
+  "noRecentDetections": "Недавних обнаружений нет. Ваши разговоры в безопасности.",
+  "inChat": "в",
+  "last7Days": "За последние 7 дней",
+  "detection": "обнаружение",
+  "detections": "обнаружений",
+  "filters": {
+    "allCategories": "Все категории",
+    "filterByCategory": "Фильтр по категории",
+    "allChats": "Все чаты",
+    "filterByChat": "Фильтр по чату",
+    "contacts": "Контакты",
+    "groupChats": "Группы"
+  },
+  "table": {
+    "sender": "Отправитель",
+    "chat": "Чат",
+    "category": "Категория",
+    "confidence": "Уверенность",
+    "date": "Дата"
+  },
+  "categories": {
+    "THREATS_VIOLENCE": "Угрозы/Насилие",
+    "HARASSMENT": "Травля",
+    "HATE_SPEECH": "Язык вражды",
+    "SEXUAL_CONTENT": "Сексуальный контент",
+    "SELF_HARM": "Самоповреждение",
+    "PROFANITY": "Нецензурная лексика",
+    "RUDE_DISRESPECTFUL": "Грубость/Неуважение",
+    "POLL": "Обнаружение опросов"
+  },
+  "dialog": {
+    "title": "Детали обнаружения",
+    "messageInfo": "Информация о сообщении",
+    "detectionInfo": "Информация об обнаружении",
+    "status": "Статус",
+    "sender": "Отправитель",
+    "chat": "Чат",
+    "messageType": "Тип сообщения",
+    "timestamp": "Время",
+    "messageContent": "Содержимое сообщения",
+    "category": "Категория",
+    "confidence": "Уверенность",
+    "detectedAt": "Обнаружено",
+    "reasoning": "Обоснование ИИ",
+    "forwarded": "Переслано",
+    "forwardedAt": "Переслано в",
+    "userFeedback": "Отзыв пользователя",
+    "feedbackQuestion": "Верно ли это обнаружение?",
+    "feedbackCorrect": "Верно",
+    "feedbackIncorrect": "Неверно",
+    "feedbackSubmitSuccess": "Отзыв сохранён.",
+    "feedbackSubmitError": "Не удалось сохранить отзыв. Попробуйте ещё раз.",
+    "yes": "Да",
+    "no": "Нет",
+    "na": "Н/Д",
+    "unknown": "Неизвестно",
+    "close": "Закрыть"
+  },
+  "badges": {
+    "group": "Группа",
+    "private": "Личный",
+    "whatsappDeleted": "Удалено в WhatsApp"
+  }
+}

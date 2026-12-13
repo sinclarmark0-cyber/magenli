@@ -1,0 +1,37 @@
+{
+  "title": "Privacy Monitor",
+  "loadError": "Failed to load harmful content. Please try again later.",
+  "banner": {
+    "title": "Privacy Mode Active",
+    "description": "Only messages with harmful content detections are shown. Non-harmful messages are automatically deleted after analysis.",
+    "changeSettings": "Change settings"
+  },
+  "stats": {
+    "totalHarmful": "Total Harmful",
+    "highConfidence": "High Confidence",
+    "avgConfidence": "Avg Confidence",
+    "thisPage": "This Page"
+  },
+  "filters": {
+    "filterByCategory": "Filter by Category",
+    "allCategories": "All Categories"
+  },
+  "categories": {
+    "THREATS_VIOLENCE": "Threats Violence",
+    "HARASSMENT": "Harassment",
+    "HATE_SPEECH": "Hate Speech",
+    "SEXUAL_CONTENT": "Sexual Content",
+    "SELF_HARM": "Self Harm",
+    "PROFANITY": "Profanity",
+    "RUDE_DISRESPECTFUL": "Rude/Disrespectful"
+  },
+  "content": {
+    "noHarmful": "No harmful content detected",
+    "selectDifferent": "Try selecting a different category",
+    "allSafe": "All messages appear safe",
+    "content": "Content",
+    "detectionReasoning": "Detection Reasoning",
+    "unknown": "Unknown",
+    "in": "in"
+  }
+}

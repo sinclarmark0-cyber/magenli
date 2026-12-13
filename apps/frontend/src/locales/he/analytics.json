@@ -1,0 +1,56 @@
+{
+  "title": "ניתוח נתונים",
+  "subtitle": "תובנות מפורטות ומגמות לזיהוי תוכן מזיק",
+  "loadError": "טעינת נתוני הניתוח נכשלה. אנא נסה שוב מאוחר יותר.",
+  "noData": "עדיין אין נתונים זמינים. התחל לנטר כדי לראות ניתוחים.",
+  "dateRange": {
+    "7d": "7 ימים אחרונים",
+    "30d": "30 ימים אחרונים",
+    "90d": "90 ימים אחרונים"
+  },
+  "charts": {
+    "messagesByType": "הודעות לפי סוג",
+    "detectionsByCategory": "זיהויים לפי קטגוריה",
+    "detectionsOverTime": "זיהויים לאורך זמן",
+    "messagesTrend": "מגמת הודעות"
+  },
+  "metrics": {
+    "avgConfidence": "רמת ודאות ממוצעת",
+    "activeCategories": "קטגוריות פעילות",
+    "daysTracked": "ימים במעקב",
+    "userFeedback": "משוב משתמש",
+    "totalMessages": "סה\"כ הודעות",
+    "totalDetections": "סה\"כ זיהויים",
+    "detectionRate": "שיעור זיהוי",
+    "mostActiveChat": "השיחה הפעילה ביותר",
+    "topCategory": "קטגוריה מובילה"
+  },
+  "legend": {
+    "messages": "הודעות",
+    "detections": "זיהויים",
+    "harmful": "מזיק",
+    "benign": "לא מזיק"
+  },
+  "categoryChart": {
+    "title": "זיהויים לפי קטגוריה",
+    "subtitle": "פירוט סוגי תוכן מזיק",
+    "totalDetections": "סה\"כ זיהויים",
+    "avgConfidence": "אחוז ודאות ממוצע",
+    "categories": {
+      "THREATS_VIOLENCE": "איומים/אלימות",
+      "HARASSMENT": "הטרדה",
+      "HATE_SPEECH": "ביטויי שנאה",
+      "SEXUAL_CONTENT": "תוכן מיני",
+      "SELF_HARM": "פגיעה עצמית",
+      "PROFANITY": "גסויות/קללות",
+      "RUDE_DISRESPECTFUL": "גסות/חוסר כבוד",
+      "POLL": "זיהוי סקר"
+    }
+  },
+  "trendChart": {
+    "title": "מגמת זיהויים",
+    "subtitle": "מעקב יומי אחר תוכן מזיק",
+    "detections": "זיהויים",
+    "avgConfidence": "אחוז ודאות ממוצע"
+  }
+}

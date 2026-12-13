@@ -1,0 +1,20 @@
+{
+  "appName": "שומר הבטיחות של וואטסאפ",
+  "appNameShort": "WA שומר",
+  "dashboard": "לוח בקרה",
+  "messages": "הודעות",
+  "detections": "זיהויים",
+  "analytics": "ניתוח נתונים",
+  "usage": "שימוש",
+  "whatsapp": "וואטסאפ",
+  "settings": "הגדרות",
+  "chatInsights": "תובנות",
+  "behavioralAlerts": "התראות התנהגותיות",
+  "privacyMonitor": "מוניטור פרטיות",
+  "signOut": "התנתק",
+  "changeLanguage": "שנה שפה",
+  "privacyMode": "מצב פרטיות",
+  "openMenu": "פתח תפריט",
+  "accountMenu": "תפריט חשבון",
+  "createAccountToStart": "צור חשבון כדי להתחיל"
+}

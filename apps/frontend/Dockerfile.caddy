@@ -1,0 +1,25 @@
+# Production Dockerfile for Frontend with Caddy
+# NOTE: Build frontend locally with `pnpm build` before running docker build
+
+FROM caddy:2-alpine
+
+WORKDIR /usr/share/caddy
+
+# Copy pre-built frontend application
+COPY apps/frontend/dist /usr/share/caddy
+
+# Copy Caddyfile configuration
+COPY Caddyfile /etc/caddy/Caddyfile
+
+# Expose HTTP and HTTPS ports
+EXPOSE 80
+EXPOSE 443
+EXPOSE 443/udp
+
+# Health check (relaxed interval to reduce overhead on 1 CPU)
+HEALTHCHECK --interval=60s --timeout=5s --start-period=10s --retries=2 \
+  CMD wget --quiet --tries=1 --spider http://localhost/caddy-health || exit 1
+
+# Caddy runs as non-root by default
+# Start Caddy with the Caddyfile
+CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]

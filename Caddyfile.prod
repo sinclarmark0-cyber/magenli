@@ -1,0 +1,93 @@
+# =============================================================================
+# Caddyfile for Unified Container (Caddy + Backend in same container)
+# Proxies to localhost:3000 instead of Docker service name
+# =============================================================================
+
+{
+    admin off
+    grace_period 10s
+    # Persistent storage paths for non-root user
+    storage file_system /caddy-data
+}
+
+# Internal health check (HTTP-only, no HTTPS redirect)
+# Used by Docker HEALTHCHECK and start-prod.sh readiness probe
+http://localhost {
+    handle /caddy-health {
+        respond "healthy" 200
+    }
+}
+
+{$DOMAIN:magenli.app} {
+    # Reverse proxy for backend API
+    handle /api/* {
+        reverse_proxy localhost:3000 {
+            # WebSocket support for Socket.IO
+            header_up Upgrade {http.request.header.Upgrade}
+            header_up Connection {http.request.header.Connection}
+
+            # Forward real client IP
+            header_up X-Real-IP {remote_host}
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+
+            # Timeouts for long-running requests
+            transport http {
+                dial_timeout 30s
+                response_header_timeout 30s
+            }
+        }
+    }
+
+    # WebSocket proxy for Socket.IO notifications namespace
+    handle /notifications* {
+        reverse_proxy localhost:3000 {
+            # WebSocket support for Socket.IO
+            header_up Upgrade {http.request.header.Upgrade}
+            header_up Connection {http.request.header.Connection}
+
+            # Forward real client IP
+            header_up X-Real-IP {remote_host}
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+
+            # Timeouts for long-running WebSocket connections
+            transport http {
+                dial_timeout 30s
+                response_header_timeout 300s
+                read_timeout 300s
+                write_timeout 300s
+            }
+        }
+    }
+
+    # Serve frontend static files
+    handle {
+        root * /srv/frontend
+        try_files {path} /index.html
+        file_server
+
+        # Cache static assets aggressively
+        @static {
+            path *.js *.css *.png *.jpg *.jpeg *.gif *.ico *.svg *.woff *.woff2 *.ttf *.eot
+        }
+        header @static Cache-Control "public, max-age=31536000, immutable"
+    }
+
+    # Security headers
+    header {
+        X-Frame-Options "SAMEORIGIN"
+        X-Content-Type-Options "nosniff"
+        X-XSS-Protection "1; mode=block"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        -Server
+    }
+
+    # Logging
+    log {
+        output stdout
+        format json
+        level WARN
+    }
+}

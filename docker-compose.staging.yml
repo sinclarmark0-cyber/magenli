@@ -1,0 +1,50 @@
+# =============================================================================
+# Staging deployment — HTTP only, access via server IP
+# Same image as production, but Caddyfile is overridden via volume mount.
+#
+# Usage:
+#   docker compose -f docker-compose.staging.yml up -d
+# =============================================================================
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    container_name: magenli-staging
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    ports:
+      - "80:80"   # HTTP only — no 443
+    volumes:
+      # Override the baked-in Caddyfile with the staging (HTTP-only) version
+      - ./Caddyfile.staging:/etc/caddy/Caddyfile:ro
+      # Persistent data (same layout as prod)
+      - ./data:/data
+      - ./media:/app/media
+      - ./baileys-auth:/app/baileys-auth
+      - ./temp:/app/temp
+      - ./logs/backend:/app/apps/backend/logs
+      # Caddy data dir (no certs needed, but Caddy still uses this dir)
+      - caddy_data_staging:/caddy-data
+      - caddy_config_staging:/caddy-config
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/caddy-health"]
+      interval: 60s
+      timeout: 5s
+      retries: 2
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          memory: 750M
+          cpus: '1.0'
+        reservations:
+          memory: 400M
+
+volumes:
+  caddy_data_staging:
+    driver: local
+  caddy_config_staging:
+    driver: local

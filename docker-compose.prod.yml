@@ -1,0 +1,49 @@
+# =============================================================================
+# Unified single-container production deployment
+# Optimized for 1GB RAM / 1 CPU servers
+# =============================================================================
+# One container runs: Caddy (HTTPS + frontend) + Backend API + Worker
+# =============================================================================
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    container_name: magenli-app
+    restart: always  # Always restart (including after server reboot)
+    env_file:
+      - .env.docker
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"   # HTTP/3
+    volumes:
+      # Persistent data (survives rebuild/restart)
+      - ./data:/data                              # SQLite databases (app.db, queue.db)
+      - ./media:/app/media                        # Downloaded media files
+      - ./baileys-auth:/app/baileys-auth           # WhatsApp session files per account
+      - ./temp:/app/temp                           # Worker temp files
+      - ./logs/backend:/app/apps/backend/logs      # Application logs
+      # Caddy TLS certificates (Let's Encrypt)
+      - caddy_data:/caddy-data
+      - caddy_config:/caddy-config
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/caddy-health"]
+      interval: 60s
+      timeout: 5s
+      retries: 2
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          memory: 750M
+          cpus: '1.0'
+        reservations:
+          memory: 400M
+
+volumes:
+  caddy_data:
+    driver: local
+  caddy_config:
+    driver: local

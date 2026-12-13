@@ -1,0 +1,125 @@
+{
+  "title": "הודעות וואטסאפ",
+  "subtitle": "צפה בכל ההודעות שהתקבלו עם סטטוס ניתוח",
+  "loadError": "טעינת ההודעות נכשלה. אנא נסה שוב מאוחר יותר.",
+  "noMessages": "לא נמצאו הודעות",
+  "noMessagesDescription": "הודעות יופיעו כאן לאחר קבלתן",
+  "sentimentEmpty": {
+    "title": "אין הודעות בסנטימנט {{sentiment}} זמינות כרגע",
+    "analyzedDescription": "הניתוח הרגשי של השיחה הזו עודכן לאחרונה ב-{{date}}, ואז נמצאו {{count}} הודעות בסנטימנט {{sentiment}}. ההודעות האלה כבר לא קיימות במערכת — ייתכן שנמחקו או הוסרו על ידי הגדרות השמירה.",
+    "noAnalysisDescription": "עדיין אין ניתוח רגשי לשיחה זו. הרץ ניתוח חדש כדי לסמן הודעות אחרונות לפי טון.",
+    "reanalyze": "נתח מחדש עכשיו",
+    "queued": "הניתוח נכנס לתור…"
+  },
+  "search": {
+    "placeholder": "חפש לפי שולח, תוכן, או שיחה...",
+    "noResults": "אין הודעות התואמות לחיפוש",
+    "adjustTerms": "נסה לשנות את מילות החיפוש"
+  },
+  "viewMode": {
+    "flat": "רשימה",
+    "byChat": "לפי שיחה",
+    "byType": "לפי סוג"
+  },
+  "sort": {
+    "label": "מיין לפי",
+    "timestamp": "זמן",
+    "senderName": "שולח",
+    "descending": "חדש ביותר",
+    "ascending": "ישן ביותר"
+  },
+  "filters": {
+    "filterByType": "סנן לפי סוג",
+    "allTypes": "כל הסוגים",
+    "all": "הכל",
+    "analyzed": "נותחו",
+    "pending": "ממתינות",
+    "withDetections": "עם זיהויים",
+    "showingMessagesForChat": "מציג הודעות עבור {{chatName}}",
+    "clearChatFilter": "נקה סינון שיחה",
+    "showingMessagesForSentiment": "מציג הודעות בסנטימנט {{sentiment}}",
+    "sentimentLabels": {
+      "positive": "חיובי",
+      "neutral": "ניטרלי",
+      "negative": "שלילי"
+    }
+  },
+  "types": {
+    "TEXT": "טקסט",
+    "IMAGE": "תמונה",
+    "AUDIO": "אודיו",
+    "VIDEO": "וידאו",
+    "DOCUMENT": "מסמך",
+    "STICKER": "מדבקה"
+  },
+  "stats": {
+    "total": "סה\"כ הודעות",
+    "analyzed": "נותחו",
+    "withDetections": "עם זיהויים"
+  },
+  "table": {
+    "sender": "שולח",
+    "chat": "שיחה",
+    "type": "סוג",
+    "content": "תוכן",
+    "date": "תאריך",
+    "status": "סטטוס"
+  },
+  "status": {
+    "analyzed": "נותח",
+    "pending": "ממתין",
+    "failed": "נכשל",
+    "failedTooltip": "הניתוח נכשל: {{reason}}",
+    "harmful": "מזיק",
+    "clean": "נקי",
+    "sentimentLabels": {
+      "negative": "שלילי",
+      "neutral": "ניטרלי",
+      "positive": "חיובי"
+    },
+    "sentimentTooltip": {
+      "negative": "נמצא טון שלילי בניתוח הסנטימנט (לא זיהוי תוכן מזיק)",
+      "neutral": "נמצא טון ניטרלי בניתוח הסנטימנט",
+      "positive": "נמצא טון חיובי בניתוח הסנטימנט"
+    }
+  },
+  "badges": {
+    "group": "קבוצה",
+    "private": "פרטי",
+    "unknownSenderTooltip": "וואטסאפ לא סיפק מידע על השולח. זה יכול לקרות בסקרים והודעות מערכת בקבוצות.",
+    "unknownSenderInGroup": "שולח לא ידוע - {{groupName}}",
+    "sent": "נשלחה",
+    "received": "נכנסת",
+    "whatsappDeleted": "נמחקה בוואטסאפ"
+  },
+  "details": {
+    "attachedMedia": "מדיה מצורפת",
+    "detectionDetails": "פרטי זיהוי",
+    "category": "קטגוריה",
+    "confidence": "רמת ודאות",
+    "reasoning": "נימוק",
+    "noContent": "[אין תוכן]",
+    "noContentByType": {
+      "AUDIO": "[הודעת אודיו]",
+      "PTT": "[הודעת קול]",
+      "IMAGE": "[תמונה]",
+      "VIDEO": "[וידאו]",
+      "DOCUMENT": "[מסמך]",
+      "STICKER": "[מדבקה]",
+      "POLL": "[סקר]",
+      "UNKNOWN": "[אין תוכן]"
+    },
+    "at": "בשעה"
+  },
+  "blur": {
+    "showMessage": "הצג הודעה",
+    "hideMessage": "הסתר",
+    "showMedia": "הצג מדיה"
+  },
+  "summary": {
+    "button": "סכם שיחה",
+    "title": "סיכום שיחה",
+    "loading": "מייצר סיכום...",
+    "error": "לא ניתן ליצור סיכום. אנא נסה שוב."
+  }
+}

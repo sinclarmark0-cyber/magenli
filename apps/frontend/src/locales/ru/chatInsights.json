@@ -1,0 +1,95 @@
+{
+  "title": "Анализ чатов",
+  "subtitle": "Анализ ваших разговоров с помощью ИИ",
+  "chat": "Чат",
+  "lastUpdated": "Последнее обновление",
+  "never": "Никогда",
+  "noInsights": "Аналитики пока нет",
+  "noInsightsDescription": "Аналитика появится здесь после того, как ваши разговоры будут проанализированы.",
+  "noInsightsHint": "Новые чаты анализируются автоматически в фоновом режиме.",
+  "loadError": "Не удалось загрузить аналитику. Попробуйте позже.",
+  "sentimentDistribution": "Распределение тональности",
+  "positive": "Позитивная",
+  "neutral": "Нейтральная",
+  "negative": "Негативная",
+  "topics": "Темы",
+  "relationshipSummary": "Сводка по отношениям",
+  "relationshipType": "Тип отношений",
+  "communicationPattern": "Стиль общения",
+  "avgResponseTime": "Среднее время ответа",
+  "messageBalance": "Баланс сообщений",
+  "note": "Примечание",
+  "user": "Пользователь",
+  "contact": "Контакт",
+  "minutes": "минут",
+  "noSentimentData": "Нет данных о тональности",
+  "messageCount_one": "{{count}} сообщение",
+  "messageCount_other": "{{count}} сообщений",
+  "sentiment": {
+    "score": "Оценка тональности",
+    "positive": "Позитивная",
+    "neutral": "Нейтральная",
+    "negative": "Негативная",
+    "veryPositive": "Очень позитивная",
+    "veryNegative": "Очень негативная",
+    "tooltip": "{{label}} • Оценка: {{score}}",
+    "tooltipWithTrend": "{{label}} • Оценка: {{score}} • Тренд: {{trend}}"
+  },
+  "trend": {
+    "title": "Тренд",
+    "improving": "Улучшается",
+    "stable": "Стабильно",
+    "declining": "Ухудшается"
+  },
+  "viewNegativeMessages": "Посмотреть сообщения, повлиявшие на этот тренд",
+  "generate": {
+    "button": "Сгенерировать аналитику",
+    "loading": "Генерация...",
+    "success": "Генерация аналитики запущена",
+    "error": "Не удалось сгенерировать аналитику"
+  },
+  "disabled": {
+    "title": "Аналитика отключена",
+    "message": "Включите аналитику в настройках, чтобы анализировать ваши разговоры.",
+    "enableButton": "Включить в настройках"
+  },
+  "privacyMode": {
+    "title": "Аналитика недоступна",
+    "message": "Аналитика отключена, пока активен режим приватности."
+  },
+  "refresh": {
+    "button": "Обновить",
+    "loading": "Обновление...",
+    "success": "Обновление запущено",
+    "error": "Не удалось обновить аналитику"
+  },
+  "updatedAgo": "Обновлено {{time}}",
+  "relativeUpdated": {
+    "lessThanMinute": "Обновлено только что",
+    "minutes_one": "Обновлено {{count}} минуту назад",
+    "minutes_other": "Обновлено {{count}} минут назад",
+    "hours_one": "Обновлено {{count}} час назад",
+    "hours_other": "Обновлено {{count}} часов назад",
+    "days_one": "Обновлено {{count}} день назад",
+    "days_other": "Обновлено {{count}} дней назад"
+  },
+  "relationshipTypes": {
+    "supportive": "Поддерживающие",
+    "hostile": "Враждебные",
+    "neutral": "Нейтральные",
+    "mixed": "Смешанные",
+    "professional": "Деловые",
+    "personal": "Личные"
+  },
+  "communicationPatterns": {
+    "balanced": "Сбалансированный",
+    "dominant": "Доминирующий",
+    "passive": "Пассивный",
+    "intermittent": "Прерывистый"
+  },
+  "topicHints": {
+    "general_check_in": "Общая проверка",
+    "location": "Местоположение",
+    "safety": "Безопасность"
+  }
+}

@@ -1,0 +1,112 @@
+# =============================================================================
+# Unified Production Dockerfile - Backend + Worker + Frontend (Caddy)
+# Optimized for 1GB RAM / 1 CPU servers
+# =============================================================================
+# All three services in ONE container:
+#   - Caddy: HTTPS termination, static frontend, reverse proxy to backend
+#   - Backend: NestJS API on localhost:3000
+#   - Worker: Background job processor
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Stage 1: Install and compile native Node.js modules
+# ---------------------------------------------------------------------------
+FROM node:24-alpine AS builder
+WORKDIR /app
+
+# Build tools for native modules (better-sqlite3 via node-gyp)
+RUN apk add --no-cache git python3 make g++ && \
+    git config --global url."https://github.com/".insteadOf "git@github.com:" && \
+    git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+
+RUN npm install -g pnpm@10.14.0
+
+# Copy workspace package manifests
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY apps/backend/package.json ./apps/backend/
+COPY apps/worker/package.json ./apps/worker/
+COPY apps/frontend/package.json ./apps/frontend/
+COPY packages/shared/package.json ./packages/shared/
+
+# Install ALL dependencies with shamefully-hoist for Docker compatibility.
+# By default pnpm only symlinks workspace deps in each app's own node_modules,
+# but Docker COPY doesn't preserve those cross-directory symlinks. Hoisting
+# puts everything in root node_modules so Node.js resolution works from any path.
+RUN echo "shamefully-hoist=true" >> .npmrc && \
+    pnpm install --frozen-lockfile
+
+# Rebuild better-sqlite3 for the container's architecture
+RUN cd node_modules/.pnpm/better-sqlite3@*/node_modules/better-sqlite3 && npm run build-release
+
+# Generate Prisma clients for both apps
+COPY apps/backend/prisma ./apps/backend/prisma
+COPY apps/worker/prisma ./apps/worker/prisma
+
+WORKDIR /app/apps/backend
+RUN pnpm exec prisma generate
+WORKDIR /app/apps/worker
+RUN pnpm exec prisma generate
+WORKDIR /app
+
+# ---------------------------------------------------------------------------
+# Stage 2: Minimal production runtime
+# ---------------------------------------------------------------------------
+FROM node:24-alpine AS production
+WORKDIR /app
+
+# Runtime-only dependencies: dumb-init for PID 1, wget for health checks, ffmpeg for video frame extraction
+RUN apk add --no-cache dumb-init ca-certificates wget ffmpeg && \
+    rm -rf /var/cache/apk/*
+
+# Install pnpm for prisma commands in start script (migrate deploy)
+RUN npm install -g pnpm@10.14.0
+
+# Grab the Caddy binary from official image (tiny, ~40MB)
+COPY --from=caddy:2-alpine /usr/bin/caddy /usr/bin/caddy
+
+ENV NODE_ENV=production
+
+# ---------- node_modules (single shared copy) ----------
+COPY --from=builder /app/node_modules ./node_modules
+
+# ---------- Backend ----------
+COPY apps/backend/dist ./apps/backend/dist
+COPY apps/backend/prisma ./apps/backend/prisma
+COPY apps/backend/package.json ./apps/backend/
+
+# ---------- Worker ----------
+COPY apps/worker/dist ./apps/worker/dist
+COPY apps/worker/prisma ./apps/worker/prisma
+COPY apps/worker/package.json ./apps/worker/
+
+# ---------- Shared package ----------
+COPY packages/shared/dist ./packages/shared/dist
+COPY packages/shared/package.json ./packages/shared/
+
+# ---------- Frontend static files ----------
+COPY apps/frontend/dist /srv/frontend
+
+# ---------- Configuration ----------
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY Caddyfile.prod /etc/caddy/Caddyfile
+COPY scripts/start-prod.sh /start.sh
+RUN chmod 755 /start.sh
+
+# ---------- Directories & permissions ----------
+RUN addgroup -g 1001 -S app && adduser -S app -u 1001 && \
+    mkdir -p /data /app/media /app/baileys-auth /app/temp/audio /app/temp/images \
+             /app/temp/video /app/temp/video-frames \
+             /app/apps/backend/logs /caddy-data /caddy-config && \
+    chown -R app:app /app /data /srv/frontend /caddy-data /caddy-config
+
+USER app
+
+# Caddy HTTPS + HTTP
+EXPOSE 80 443
+
+# Health check: hit Caddy which proxies to backend
+HEALTHCHECK --interval=60s --timeout=5s --start-period=60s --retries=2 \
+  CMD wget --quiet --tries=1 --spider http://localhost/caddy-health || exit 1
+
+ENTRYPOINT ["dumb-init", "--"]
+CMD ["/start.sh"]

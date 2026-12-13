@@ -1,0 +1,56 @@
+{
+  "title": "Analytics",
+  "subtitle": "Detailed insights and trends for harmful content detection",
+  "loadError": "Failed to load analytics data. Please try again later.",
+  "noData": "No data available yet. Start monitoring to see analytics.",
+  "dateRange": {
+    "7d": "Last 7 Days",
+    "30d": "Last 30 Days",
+    "90d": "Last 90 Days"
+  },
+  "charts": {
+    "messagesByType": "Messages by Type",
+    "detectionsByCategory": "Detections by Category",
+    "detectionsOverTime": "Detections Over Time",
+    "messagesTrend": "Messages Trend"
+  },
+  "metrics": {
+    "avgConfidence": "Average Confidence",
+    "activeCategories": "Active Categories",
+    "daysTracked": "Days Tracked",
+    "userFeedback": "User Feedback",
+    "totalMessages": "Total Messages",
+    "totalDetections": "Total Detections",
+    "detectionRate": "Detection Rate",
+    "mostActiveChat": "Most Active Chat",
+    "topCategory": "Top Category"
+  },
+  "legend": {
+    "messages": "Messages",
+    "detections": "Detections",
+    "harmful": "Harmful",
+    "benign": "Benign"
+  },
+  "categoryChart": {
+    "title": "Detections by Category",
+    "subtitle": "Breakdown of harmful content types",
+    "totalDetections": "Total Detections",
+    "avgConfidence": "Avg Confidence %",
+    "categories": {
+      "THREATS_VIOLENCE": "Threats/Violence",
+      "HARASSMENT": "Harassment",
+      "HATE_SPEECH": "Hate Speech",
+      "SEXUAL_CONTENT": "Sexual Content",
+      "SELF_HARM": "Self Harm",
+      "PROFANITY": "Profanity",
+      "RUDE_DISRESPECTFUL": "Rude/Disrespectful",
+      "POLL": "Poll Detection"
+    }
+  },
+  "trendChart": {
+    "title": "Detection Trend",
+    "subtitle": "Daily tracking of harmful content",
+    "detections": "Detections",
+    "avgConfidence": "Avg Confidence %"
+  }
+}

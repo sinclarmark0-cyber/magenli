@@ -1,0 +1,97 @@
+{
+  "title": "Behavioral Alerts",
+  "subtitle": "AI-detected patterns of concerning behavior over time",
+  "loadError": "Failed to load behavioral alerts. Please try again later.",
+  "triggerAnalysis": "Trigger Analysis",
+  "triggering": "Analyzing...",
+  "triggerSuccess": "Analysis triggered successfully",
+  "triggerError": "Failed to trigger analysis. Please try again.",
+  "noAlerts": "No Behavioral Alerts",
+  "noAlertsDescription": "No concerning behavioral patterns have been detected in your conversations.",
+  "noAlertsHint": "The system analyzes conversation history to identify patterns like manipulation, grooming, or escalation.",
+  "disabled": {
+    "title": "Behavioral Alerts Disabled",
+    "message": "Enable Behavioral Alerts in Settings to receive pattern-based warnings about concerning behavior.",
+    "enableButton": "Enable in Settings"
+  },
+  "patterns": {
+    "GROOMING": "Grooming",
+    "MANIPULATION": "Manipulation",
+    "ESCALATION": "Escalation",
+    "ISOLATION": "Isolation",
+    "CONTROLLING": "Controlling Behavior",
+    "EMOTIONAL_ABUSE": "Emotional Abuse",
+    "PEER_PRESSURE": "Peer Pressure",
+    "INAPPROPRIATE_CONTACT": "Inappropriate Contact"
+  },
+  "patternDescriptions": {
+    "GROOMING": "Building trust to exploit vulnerability",
+    "MANIPULATION": "Using tactics to control or influence",
+    "ESCALATION": "Increasing intensity of concerning behavior",
+    "ISOLATION": "Attempting to separate from support network",
+    "CONTROLLING": "Excessive control over decisions and actions",
+    "EMOTIONAL_ABUSE": "Harmful emotional manipulation",
+    "PEER_PRESSURE": "Coercive pressure from peers",
+    "INAPPROPRIATE_CONTACT": "Unwanted or inappropriate interactions"
+  },
+  "severityLevels": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "critical": "Critical"
+  },
+  "riskLevels": {
+    "none": "No Risk",
+    "low": "Low Risk",
+    "medium": "Medium Risk",
+    "high": "High Risk",
+    "critical": "Critical Risk"
+  },
+  "statuses": {
+    "active": "Active",
+    "acknowledged": "Read",
+    "dismissed": "Dismissed"
+  },
+  "filters": {
+    "title": "Filters",
+    "status": "Status",
+    "pattern": "Pattern",
+    "severity": "Minimum Severity",
+    "allStatuses": "All Statuses",
+    "allPatterns": "All Patterns",
+    "clearFilters": "Clear Filters"
+  },
+  "alertCard": {
+    "from": "From",
+    "severity": "Severity",
+    "pattern": "Pattern",
+    "overallRisk": "Overall Risk",
+    "timeframe": "Timeframe",
+    "evidence": "Evidence",
+    "evidenceCount": "{{count}} message excerpt",
+    "evidenceCount_plural": "{{count}} message excerpts",
+    "unknownSender": "Unknown",
+    "actions": {
+      "markAsRead": "Mark as Read",
+      "viewMessages": "View Messages"
+    },
+    "markedAsReadAt": "Marked as read {{time}}",
+    "summary": "Summary"
+  },
+  "summary": {
+    "title": "Alert Summary",
+    "totalActive": "Active Alerts",
+    "bySeverity": "By Severity",
+    "highestRisk": "Highest Risk",
+    "noHighRisk": "No high-risk contacts",
+    "viewAll": "View All Alerts"
+  },
+  "updateStatus": {
+    "success": "Alert status updated",
+    "error": "Failed to update alert status"
+  },
+  "privacyMode": {
+    "title": "Privacy Mode Active",
+    "message": "Behavioral Alerts are not available in Privacy Mode."
+  }
+}

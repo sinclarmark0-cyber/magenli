@@ -1,0 +1,5 @@
+# This directory contains shared runtime data for backend and worker
+# - app.db: Shared SQLite database for both backend and worker
+# - queue.db: Shared pg-boss queue database
+
+# Files in this directory are gitignored (except this .gitkeep file)

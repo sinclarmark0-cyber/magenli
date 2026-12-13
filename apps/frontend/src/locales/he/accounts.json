@@ -1,0 +1,61 @@
+{
+  "add": {
+    "welcomeTitle": "ברוכים הבאים ל-Magenli",
+    "welcomeSubtitle": "בואו נתחיל בחיבור חשבון הוואטסאפ של הילד שלך. תוכל לנטר ילדים נוספים על ידי הוספת חשבונות נוספים מאוחר יותר.",
+    "title": "הוסף את וואטסאפ של הילד/ה",
+    "firstAccountDescription": "בחר שם לחשבון של הילד (לדוגמה: \"נועם\" או \"יעל\"). כך תוכל לזהות בקלות איזה חשבון וואטסאפ אתה מנטר.",
+    "additionalAccountDescription": "הזן את שם הילד/ה כדי שתדע של מי הוואטסאפ הזה. תוכל לחבר אותו לוואטסאפ בשלב הבא.",
+    "accountName": "שם הילד/ה",
+    "accountNamePlaceholder": "לדוגמה: נועם, יעל",
+    "accountNameRequired": "אנא הזן שם",
+    "accountCountOfMax": "חשבון {{current}} מתוך {{max}}",
+    "createError": "יצירת החשבון נכשלה. אנא נסה שוב.",
+    "cancel": "ביטול",
+    "creating": "יוצר...",
+    "getStarted": "בואו נתחיל",
+    "continueToSetup": "המשך להגדרות",
+    "existingAccountsInfo": "יש לך כבר חשבון אחד. תוכל לנהל אותו מתפריט בחירת החשבון.",
+    "existingAccountsInfo_plural": "יש לך כבר {{count}} חשבונות. תוכל לנהל אותם מתפריט בחירת החשבון."
+  },
+  "limit": {
+    "maxAccountsReached": "הגעת למגבלה המקסימלית של 3 חשבונות.",
+    "deleteToAddMore": "אנא מחק חשבון קיים לפני הוספת חשבון חדש.",
+    "manageAccounts": "נהל חשבונות"
+  },
+  "manage": {
+    "title": "ניהול חשבונות",
+    "subtitle": "נהל את חשבונות הוואטסאפ שלך",
+    "addAccount": "הוסף חשבון",
+    "maxAccounts": "מקסימום 3 חשבונות",
+    "accountLimitInfo": "{{current}} מתוך {{max}} חשבונות בשימוש",
+    "selected": "נבחר",
+    "connectedWith": "מחובר: {{phoneNumber}}",
+    "notConnected": "לא מחובר לוואטסאפ",
+    "connected": "מחובר",
+    "disconnected": "מנותק",
+    "connecting": "מתחבר...",
+    "needsSetup": "דורש הגדרה",
+    "selectAccount": "בחר",
+    "setupWhatsApp": "הגדר חיבור וואטסאפ",
+    "reconnect": "התחבר מחדש",
+    "deleteAccount": "מחק חשבון",
+    "backToDashboard": "חזרה ללוח הבקרה",
+    "noAccounts": "אין לך עדיין חשבונות וואטסאפ.",
+    "createFirstAccount": "צור את החשבון הראשון שלך כדי להתחיל",
+    "createAccount": "הוסף את החשבון הראשון",
+    "deleteDialog": {
+      "title": "למחוק חשבון?",
+      "content": "האם אתה בטוח שברצונך למחוק את \"{{name}}\"? פעולה זו תסיר לצמיתות:",
+      "points": [
+        "את כל ההודעות מחשבון זה",
+        "את כל רשומות הזיהוי",
+        "את כל ההגדרות לחשבון זה",
+        "את חיבור הוואטסאפ"
+      ],
+      "warning": "לא ניתן לבטל פעולה זו.",
+      "cancel": "ביטול",
+      "confirm": "מחק",
+      "deleting": "מוחק..."
+    }
+  }
+}

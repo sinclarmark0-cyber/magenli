@@ -1,0 +1,70 @@
+{
+  "title": "WhatsApp Setup",
+  "subtitle": "Connect your WhatsApp account to start monitoring messages",
+  "status": {
+    "connected": "Connected",
+    "disconnected": "Disconnected",
+    "connecting": "Connecting...",
+    "scanning": "Waiting for QR scan...",
+    "initializing": "Initializing..."
+  },
+  "qrCode": {
+    "title": "Scan QR Code",
+    "description": "Open WhatsApp on your phone → Settings → Linked Devices → Link a Device",
+    "expiresIn": "QR code expires in:",
+    "expired": "QR code expired. Click refresh to get a new one.",
+    "refresh": "Refresh QR Code",
+    "loading": "Loading QR code...",
+    "tip": "The QR code expires after 60 seconds and will automatically refresh."
+  },
+  "stepper": {
+    "initialize": "Initialize",
+    "scanQr": "Scan QR Code",
+    "connected": "Connected"
+  },
+  "steps": {
+    "open": "Open WhatsApp on your phone",
+    "menu": "Tap Menu or Settings and select Linked Devices",
+    "link": "Tap Link a Device",
+    "scan": "Point your phone at this screen to capture the QR code"
+  },
+  "connection": {
+    "title": "WhatsApp Connected!",
+    "description": "Your WhatsApp account is successfully linked. You can now receive and monitor messages in real-time.",
+    "phone": "Connected Phone",
+    "lastSeen": "Last seen",
+    "disconnect": "Disconnect WhatsApp",
+    "disconnecting": "Disconnecting...",
+    "reconnect": "Reconnect",
+    "disconnectConfirm": "Are you sure you want to disconnect from WhatsApp? You can reconnect anytime by going to Settings → System and tapping \"Regenerate QR Code.\""
+  },
+  "initializing": {
+    "title": "Initializing WhatsApp Client...",
+    "description": "Please wait while we prepare your WhatsApp connection. This may take a few moments.",
+    "refresh": "Refresh Page"
+  },
+  "errors": {
+    "connectionFailed": "Failed to connect to WhatsApp. Please try again.",
+    "qrFailed": "Failed to generate QR code. Please try again.",
+    "sessionExpired": "Session expired. Please scan the QR code again.",
+    "initFailed": "Failed to initialize WhatsApp client. Please try refreshing the page.",
+    "backendHint": "Make sure the backend server is running on port 3000."
+  },
+  "statusCard": {
+    "noAccountSelected": "Please select an account to view WhatsApp connection status.",
+    "checkingStatus": "Checking WhatsApp Status...",
+    "notConnected": "WhatsApp Not Connected",
+    "unableToConnect": "Unable to connect to WhatsApp service",
+    "setupButton": "Setup WhatsApp",
+    "connected": "WhatsApp Connected",
+    "monitoringRealtime": "Monitoring messages in real-time",
+    "active": "Active",
+    "connectionStable": "Connection stable • Last sync:",
+    "setupRequired": "WhatsApp Setup Required",
+    "scanQrToConnect": "Scan QR code to connect",
+    "initializeConnection": "Initialize WhatsApp connection",
+    "scanQrButton": "Scan QR Code",
+    "initializing": "Connecting to WhatsApp...",
+    "initializingDescription": "Please wait, this usually takes a few seconds."
+  }
+}

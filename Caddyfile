@@ -1,0 +1,85 @@
+# Caddyfile for Magenli
+# Automatic HTTPS with Let's Encrypt
+
+{
+    # Global options
+    admin off
+    # Reduce memory: smaller OCSP stapling cache
+    grace_period 10s
+    # Uncomment for debugging
+    # debug
+}
+
+magenli.app {
+    # Reverse proxy for backend API
+    handle /api/* {
+        reverse_proxy backend:3000 {
+            # WebSocket support for Socket.IO
+            header_up Upgrade {http.request.header.Upgrade}
+            header_up Connection {http.request.header.Connection}
+            
+            # Forward real client IP
+            header_up X-Real-IP {remote_host}
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+            
+            # Timeouts for long-running requests (WhatsApp QR generation, etc.)
+            transport http {
+                dial_timeout 30s
+                response_header_timeout 300s
+            }
+        }
+    }
+
+    # Serve frontend static files
+    handle {
+        root * /usr/share/caddy
+        try_files {path} /index.html
+        file_server
+
+        # Vite-hashed bundle files — content-addressed, safe to cache forever
+        @hashed_assets path /assets/*
+        header @hashed_assets Cache-Control "public, max-age=31536000, immutable"
+
+        # Service worker, app shell, and manifest — MUST revalidate so deploys land
+        @no_cache_files path /sw.js /index.html /manifest.json /
+        header @no_cache_files Cache-Control "no-cache, must-revalidate"
+
+        # Icons and favicons — not content-hashed but change rarely
+        @public_static {
+            path /icons/* /favicon.ico /favicon.svg
+        }
+        header @public_static Cache-Control "public, max-age=86400"
+    }
+
+    # Security headers
+    header {
+        # Prevent clickjacking
+        X-Frame-Options "SAMEORIGIN"
+        # Prevent MIME type sniffing
+        X-Content-Type-Options "nosniff"
+        # XSS protection
+        X-XSS-Protection "1; mode=block"
+        # Referrer policy
+        Referrer-Policy "strict-origin-when-cross-origin"
+        # HSTS (HTTP Strict Transport Security)
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        # Remove server header
+        -Server
+    }
+
+    # Health check endpoint for Caddy
+    handle /caddy-health {
+        respond "healthy" 200
+    }
+
+    # Logging
+    log {
+        output stdout
+        format json
+        level INFO
+    }
+}
+
+# HTTP redirect to HTTPS (automatic)
+# Caddy handles this automatically for the domain above

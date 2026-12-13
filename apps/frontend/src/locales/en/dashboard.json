@@ -1,0 +1,125 @@
+{
+  "title": "Dashboard",
+  "noAccountSelected": "No Account Selected",
+  "noAccountSelectedDescription": "Please select or add a WhatsApp account using the account selector in the navigation bar.",
+  "loadError": "Failed to load dashboard statistics. Please try again later.",
+  "hero": {
+    "privacyModeActive": "Privacy mode is active. Monitoring {{count}} harmful detections",
+    "monitoring": "Your Magenli is monitoring {{count}} messages across your WhatsApp conversations"
+  },
+  "quickActions": {
+    "viewMessages": "View Messages",
+    "whatsappSetup": "WhatsApp Setup",
+    "settings": "Settings"
+  },
+  "privacyBanner": {
+    "title": "Privacy Mode Active",
+    "description": "Only harmful messages are being stored. Benign conversations are automatically discarded.",
+    "viewMonitor": "View Privacy Monitor"
+  },
+  "pendingAnalysis": {
+    "title": "Messages Awaiting Analysis",
+    "description": "{{count}} messages have been waiting for analysis for more than 5 minutes. This may happen after API quota issues or service interruptions.",
+    "retriggerButton": "Re-analyze",
+    "retriggering": "Queuing...",
+    "retriggerSuccess": "Successfully queued {{count}} messages for re-analysis",
+    "retriggerError": "Failed to re-trigger analysis. Please try again."
+  },
+  "stats": {
+    "totalMessages": "Total Messages",
+    "analyzed": "Analyzed",
+    "pendingAnalysis": "Pending Analysis",
+    "detections": "Detections",
+    "harmfulDetected": "Harmful Detected",
+    "thisWeek": "This Week",
+    "highConfidence": "High Confidence",
+    "avgConfidence": "Avg Confidence",
+    "ofTotal": "{{percentage}}% of total",
+    "ofAnalyzed": "{{percentage}}% of analyzed",
+    "confidenceThreshold": ">80% confidence"
+  },
+  "activeChats": {
+    "title": "Most Active Chats",
+    "personalChats": "Personal Chats",
+    "groupChats": "Group Chats",
+    "chatCount": "{{count}} chat",
+    "chatCount_plural": "{{count}} chats",
+    "messageCount": "{{count}} message",
+    "messageCount_plural": "{{count}} messages",
+    "sentimentScore": "Sentiment Score",
+    "period": {
+      "day": "Last Day",
+      "week": "Last Week",
+      "month": "Last Month"
+    },
+    "andMore": "+{{count}} more",
+    "empty": {
+      "personal": "No personal chats found for this period",
+      "group": "No group chats found for this period"
+    }
+  },
+  "userInsights": {
+    "title": "Your Communication Insights",
+    "subtitle": "Past {{days}} days",
+    "tabs": {
+      "mood": "Mood",
+      "topics": "Topics",
+      "sentiment": "Sentiment",
+      "activity": "Activity"
+    },
+    "error": "Failed to load user insights. Please try again later.",
+    "refresh": "Refresh Insights",
+    "loading": {
+      "title": "Analyzing your recent communication…",
+      "hint": "This usually takes 10–30 seconds"
+    },
+    "mood": {
+      "title": "Your Mood",
+      "primary": {
+        "positive": "Positive",
+        "neutral": "Neutral",
+        "negative": "Negative",
+        "mixed": "Mixed"
+      },
+      "trend": {
+        "improving": "Improving",
+        "stable": "Stable",
+        "declining": "Declining"
+      },
+      "scoreLabel": "Sentiment Score"
+    },
+    "topics": {
+      "title": "Main Topics",
+      "empty": "Not enough messages to identify topics yet",
+      "messageCount": "{{count}} message",
+      "messageCount_plural": "{{count}} messages"
+    },
+    "sentiment": {
+      "title": "Sentiment Breakdown",
+      "positive": "Positive",
+      "neutral": "Neutral",
+      "negative": "Negative",
+      "distributionTitle": "Message Distribution"
+    },
+    "activeChats": {
+      "title": "Most Active Conversations",
+      "subtitle": "{{count}} conversations analyzed",
+      "empty": "No active conversations found",
+      "messageCount": "{{count}} message",
+      "messageCount_plural": "{{count}} messages"
+    },
+    "messageBalance": {
+      "title": "Communication Balance",
+      "yourMessages": "Your messages",
+      "contactMessages": "Messages from contacts"
+    }
+  },
+  "subscribedChannels": {
+    "title": "Subscribed Channels",
+    "channelCount": "{{count}} channel",
+    "channelCount_plural": "{{count}} channels",
+    "refresh": "Refresh channels",
+    "subscribed": "Subscribed",
+    "empty": "No subscribed channels found."
+  }
+}

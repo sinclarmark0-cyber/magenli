@@ -1,0 +1,72 @@
+{
+  "title": "זיהויי תוכן מזיק",
+  "subtitle": "צפה ונהל תוכן מזיק שזוהה",
+  "recentDetections": "זיהויים אחרונים",
+  "allClear": "הכל בסדר!",
+  "loadError": "טעינת הזיהויים נכשלה. אנא נסה שוב מאוחר יותר.",
+  "noDetections": "לא נמצאו זיהויים",
+  "noDetectionsDescription": "עדיין לא זוהה תוכן מזיק. זיהויים יופיעו כאן כאשר הודעות יסומנו.",
+  "noRecentDetections": "לא נמצאו זיהויים אחרונים. השיחות שלך בטוחות.",
+  "inChat": "ב",
+  "last7Days": "7 ימים אחרונים",
+  "detection": "זיהוי",
+  "detections": "זיהויים",
+  "filters": {
+    "allCategories": "כל הקטגוריות",
+    "filterByCategory": "סנן לפי קטגוריה",
+    "allChats": "כל הצ'אטים",
+    "filterByChat": "סנן לפי צ'אט",
+    "contacts": "אנשי קשר",
+    "groupChats": "קבוצות"
+  },
+  "table": {
+    "sender": "שולח",
+    "chat": "שיחה",
+    "category": "קטגוריה",
+    "confidence": "רמת ודאות",
+    "date": "תאריך"
+  },
+  "categories": {
+    "THREATS_VIOLENCE": "איומים/אלימות",
+    "HARASSMENT": "הטרדה",
+    "HATE_SPEECH": "דיבור שנאה",
+    "SEXUAL_CONTENT": "תוכן מיני",
+    "SELF_HARM": "פגיעה עצמית",
+    "PROFANITY": "גסויות/קללות",
+    "RUDE_DISRESPECTFUL": "גסות/חוסר כבוד",
+    "POLL": "זיהוי סקר"
+  },
+  "dialog": {
+    "title": "פרטי זיהוי",
+    "messageInfo": "מידע על ההודעה",
+    "detectionInfo": "מידע על הזיהוי",
+    "status": "סטטוס",
+    "sender": "שולח",
+    "chat": "שיחה",
+    "messageType": "סוג הודעה",
+    "timestamp": "זמן",
+    "messageContent": "תוכן ההודעה",
+    "category": "קטגוריה",
+    "confidence": "רמת ודאות",
+    "detectedAt": "זוהה ב",
+    "reasoning": "נימוק AI",
+    "forwarded": "הועבר",
+    "forwardedAt": "הועבר ב",
+    "userFeedback": "משוב משתמש",
+    "feedbackQuestion": "האם הזיהוי היה נכון?",
+    "feedbackCorrect": "נכון",
+    "feedbackIncorrect": "לא נכון",
+    "feedbackSubmitSuccess": "המשוב נשמר.",
+    "feedbackSubmitError": "שמירת המשוב נכשלה. אנא נסה שוב.",
+    "yes": "כן",
+    "no": "לא",
+    "na": "לא זמין",
+    "unknown": "לא ידוע",
+    "close": "סגור"
+  },
+  "badges": {
+    "group": "קבוצה",
+    "private": "פרטי",
+    "whatsappDeleted": "נמחקה בוואטסאפ"
+  }
+}

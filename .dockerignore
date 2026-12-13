@@ -1,0 +1,81 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs (will be copied explicitly)
+# NOTE: dist/ directories are needed for production Docker build
+# dist/
+# **/dist/
+build/
+**/build/
+
+# Data directories (mounted as volumes)
+data/
+media/
+whatsapp-sessions/
+whatsapp-sessions-baileys/
+temp/
+logs/
+
+# Environment files (use .env.docker explicitly)
+.env
+.env.*
+!.env.docker
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+coverage/
+.nyc_output/
+*.test.ts
+*.spec.ts
+**/__tests__/
+**/__mocks__/
+
+# Documentation
+*.md
+!README.md
+docs/
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+.travis.yml
+
+# Misc
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Prisma
+# NOTE: Migrations are NEEDED in production for database setup
+# Only exclude for local development to avoid commiting dev migrations
+# prisma/migrations/
+# **/prisma/migrations/
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Scripts (except those needed in container)
+scripts/
+!scripts/start-prod.sh
+deploy/
+
+# Nx
+.nx/

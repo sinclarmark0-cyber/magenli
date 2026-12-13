@@ -1,0 +1,6 @@
+{
+  "exhausted": {
+    "title": "AI analysis paused: OpenRouter budget exhausted",
+    "message": "Your OpenRouter credits or spending limit have been reached. Affected messages are marked with a 'budget_exceeded' error and will be re-analyzed automatically once credits are replenished."
+  }
+}

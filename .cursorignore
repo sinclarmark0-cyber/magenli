@@ -1,0 +1,17 @@
+# Cursor Ignore File
+# Override global ignore patterns to allow .env editing during development
+
+# Allow .env files (remove ! prefix to block again)
+!.env
+!.env.*
+!**/.env
+!**/.env.*
+
+# Still block these sensitive paths
+node_modules/
+dist/
+build/
+.git/
+*.log
+coverage/
+.DS_Store

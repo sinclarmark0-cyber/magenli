@@ -1,0 +1,66 @@
+# =============================================================================
+# Caddyfile for Staging / IP-based access (HTTP only, no TLS)
+# Access via: http://<server-ip>
+# =============================================================================
+
+{
+    admin off
+    grace_period 10s
+    storage file_system /caddy-data
+}
+
+# Internal health check
+http://localhost {
+    handle /caddy-health {
+        respond "healthy" 200
+    }
+}
+
+# HTTP-only site (no HTTPS, works with bare IP)
+:80 {
+    # Reverse proxy for backend API
+    handle /api/* {
+        reverse_proxy localhost:3000 {
+            header_up Upgrade {http.request.header.Upgrade}
+            header_up Connection {http.request.header.Connection}
+            header_up X-Real-IP {remote_host}
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+            transport http {
+                dial_timeout 30s
+                response_header_timeout 30s
+            }
+        }
+    }
+
+    # WebSocket proxy for Socket.IO notifications namespace
+    handle /notifications* {
+        reverse_proxy localhost:3000 {
+            header_up Upgrade {http.request.header.Upgrade}
+            header_up Connection {http.request.header.Connection}
+            header_up X-Real-IP {remote_host}
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+            transport http {
+                dial_timeout 30s
+                response_header_timeout 300s
+                read_timeout 300s
+                write_timeout 300s
+            }
+        }
+    }
+
+    # Serve frontend static files
+    handle {
+        root * /srv/frontend
+        try_files {path} /index.html
+        file_server
+    }
+
+    # Logging
+    log {
+        output stdout
+        format json
+        level WARN
+    }
+}

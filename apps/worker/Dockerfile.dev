@@ -1,0 +1,56 @@
+# Development Dockerfile for Worker
+FROM node:24-alpine
+
+WORKDIR /app
+
+# Install git and build tools for dependencies + ffmpeg for video frame extraction
+RUN apk add --no-cache \
+    git \
+    python3 \
+    make \
+    g++ \
+    ffmpeg \
+    && git config --global url."https://github.com/".insteadOf "git@github.com:" && \
+    git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+
+ENV NODE_ENV=development
+
+# Install pnpm globally
+RUN npm install -g pnpm
+
+# Copy package files
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY apps/worker/package.json ./apps/worker/
+COPY packages/shared/package.json ./packages/shared/
+
+# Install ALL dependencies (including dev dependencies)
+RUN pnpm install --frozen-lockfile
+
+# Rebuild better-sqlite3 for the container's architecture
+RUN cd node_modules/.pnpm/better-sqlite3@*/node_modules/better-sqlite3 && npm run build-release || true
+
+# Copy source code (will be overridden by volume mounts)
+COPY apps/worker ./apps/worker
+COPY packages/shared ./packages/shared
+
+# Build shared package first (required for TypeScript resolution)
+WORKDIR /app/packages/shared
+RUN pnpm build
+
+# Generate Prisma client
+WORKDIR /app/apps/worker
+RUN pnpm exec prisma generate
+
+# Create necessary directories
+RUN mkdir -p /data /app/media /app/temp/audio /app/temp/images /app/temp/video /app/temp/video-frames
+
+# Create non-root user
+RUN addgroup -g 1001 -S nodejs && adduser -S nodejs -u 1001
+RUN chown -R nodejs:nodejs /app /data /app/media /app/temp
+
+WORKDIR /app
+USER nodejs
+
+# Start with hot-reload (ts-node with watch)
+# Command is overridden in docker-compose.dev.yml
+CMD ["pnpm", "--filter", "@magenli/worker", "dev"]

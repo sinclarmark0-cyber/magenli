@@ -1,0 +1,20 @@
+{
+  "appName": "Magenli",
+  "appNameShort": "Magenli",
+  "dashboard": "Dashboard",
+  "messages": "Messages",
+  "detections": "Detections",
+  "analytics": "Analytics",
+  "usage": "Usage",
+  "whatsapp": "WhatsApp",
+  "settings": "Settings",
+  "chatInsights": "Insights",
+  "behavioralAlerts": "Behavioral Alerts",
+  "privacyMonitor": "Privacy Monitor",
+  "signOut": "Sign Out",
+  "changeLanguage": "Change language",
+  "privacyMode": "Privacy Mode",
+  "openMenu": "Open menu",
+  "accountMenu": "Account menu",
+  "createAccountToStart": "Create an account to get started"
+}

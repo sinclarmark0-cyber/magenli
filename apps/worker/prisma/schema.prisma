@@ -1,0 +1,476 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ApiKey {
+  id        String   @id @default(uuid())
+  service   String   @unique
+  key       String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AppConfig {
+  id                         String          @id @default(uuid())
+  alertRecipient             String?
+  alertEmail                 String?
+  confidenceThreshold        Int             @default(70)
+  enabledCategories          String // JSON array: ["THREATS_VIOLENCE", ...]
+  maxForwardsPerHour         Int             @default(10)
+  contextMessageCount        Int             @default(20)
+  retentionDays              Int             @default(30)
+  createdAt                  DateTime        @default(now())
+  updatedAt                  DateTime        @updatedAt
+  forwardVideos              Boolean         @default(false)
+  autoDeleteHarmful          Boolean         @default(false)
+  autoDeleteThreshold        Int             @default(85)
+  gmailSenderEmail           String?
+  gmailAppPasswordEnc        String?
+  useGmailSender             Boolean         @default(false)
+  notifyOnWhatsappDisconnect Boolean         @default(true)
+  privacyMode                Boolean         @default(false)
+  excludedContacts           String          @default("[]") // JSON array of contact names to exclude from monitoring
+  excludedGroups             String          @default("[]") // JSON array of group names to exclude from monitoring
+  skipChannels               Boolean         @default(true) // Skip messages from WhatsApp Channels/Newsletters (@newsletter JIDs)
+  enableChatInsights         Boolean         @default(false)
+  chatInsightsSchedule       String          @default("daily")
+  maxHistoryMessages         Int             @default(300)
+  // Independent notification toggles
+  enableEmailAlerts          Boolean         @default(true) // Toggle email alerts independently
+  enablePushAlerts           Boolean         @default(true) // Toggle push alerts independently
+  // Encrypted API keys (AES-256-GCM)
+  openrouterApiKeyEnc        String?
+  groqApiKeyEnc              String?
+  // Boolean flags for UI (never expose actual keys to frontend)
+  openrouterApiKeySet        Boolean         @default(false)
+  groqApiKeySet              Boolean         @default(false)
+  // Behavioral pattern analysis
+  enableBehavioralAlerts     Boolean         @default(false)
+  behavioralAlertSchedule    String          @default("weekly") // daily, weekly
+  behavioralAlertMinMessages Int             @default(20)
+  // UI language preference
+  language                   String          @default("en") // 'en' or 'he'
+  accountId                  String          @unique
+  Account                    WhatsAppAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+}
+
+model Detection {
+  id              String          @id @default(uuid())
+  messageId       String          @unique
+  category        String // HarmCategory as string
+  confidence      Int
+  reasoning       String
+  contextMessages String // JSON array stored as text
+  isForwarded     Boolean         @default(false)
+  forwardedAt     DateTime?
+  isDeleted       Boolean         @default(false)
+  deletedAt       DateTime?
+  userFeedback    String? // Feedback as string
+  promptVersion   String? // PROMPT_VERSIONS.textHarm / .vision at time of analysis
+  createdAt       DateTime        @default(now())
+  userId          String
+  accountId       String
+  Message         Message         @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  User            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  Account         WhatsAppAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([accountId])
+  @@index([accountId, category])
+  @@index([accountId, createdAt])
+  @@index([accountId, isDeleted])
+}
+
+model ForwardLog {
+  id        String          @id @default(uuid())
+  chatId    String
+  timestamp DateTime        @default(now())
+  userId    String
+  accountId String
+  User      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  Account   WhatsAppAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([userId, chatId, timestamp])
+  @@index([accountId, chatId, timestamp])
+}
+
+model Message {
+  id                  String          @id @default(uuid())
+  whatsappMessageId   String
+  chatId              String
+  chatName            String?
+  chatType            String?
+  senderId            String
+  senderName          String
+  senderProfilePicUrl String? // Cached profile picture URL for sender
+  chatProfilePicUrl   String? // Cached profile picture URL for chat (group icon)
+  timestamp           DateTime
+  type                String // MessageType as string
+  content             String?
+  mediaUrl            String?
+  mediaKey            String?
+  hasMedia            Boolean
+  isAnalyzed          Boolean         @default(false)
+  failureReason       String? // Non-null when analysis terminally failed (e.g. budget_exceeded, or an error message); content is preserved
+  sentiment           String? // Per-message sentiment label from chat-insights analysis: positive | neutral | negative
+  fromMe              Boolean         @default(false)
+  revokedOnWhatsAppAt DateTime?
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+  userId              String
+  accountId           String
+  Detection           Detection?
+  User                User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  Account             WhatsAppAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  VideoForward        VideoForward?
+
+  @@unique([accountId, whatsappMessageId])
+  @@index([userId])
+  @@index([accountId])
+  @@index([accountId, type])
+  @@index([accountId, chatId, timestamp])
+  @@index([accountId, isAnalyzed])
+  @@index([accountId, sentiment])
+  @@index([whatsappMessageId])
+}
+
+model User {
+  id                  String             @id @default(uuid())
+  username            String             @unique
+  email               String?            @unique
+  password            String
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+  failedLoginAttempts Int                @default(0)
+  accountLockedUntil  DateTime?
+  lastFailedLoginAt   DateTime?
+  language            String             @default("en") // UI language: 'en' | 'he' | 'ru'
+  Detection           Detection[]
+  ForwardLog          ForwardLog[]
+  Message             Message[]
+  VideoForward        VideoForward[]
+  WhatsAppAccount     WhatsAppAccount[]
+  PushSubscription    PushSubscription[]
+
+  @@index([accountLockedUntil])
+}
+
+// Singleton row. Worker writes overBudget=true on an OpenRouter budget response,
+// and writes overBudget=false on the next 200. The PWA reads it via
+// GET /api/budget/status to toggle the budget-exhaustion banner.
+// DB-level CHECK ("id" = 1) constraint enforces the singleton invariant —
+// see the matching migration. Prisma's schema language has no @check
+// attribute, so the constraint lives in the migration SQL.
+model BudgetState {
+  id         Int      @id @default(1)
+  overBudget Boolean  @default(false)
+  changedAt  DateTime @updatedAt
+  lastReason String?
+}
+
+model PushSubscription {
+  id        String   @id @default(uuid())
+  userId    String
+  endpoint  String   @unique
+  p256dh    String // Public key for encryption
+  auth      String // Auth secret for encryption
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  User      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model ProfilePicture {
+  id          String   @id @default(uuid())
+  accountId   String
+  jid         String // WhatsApp JID (e.g., "1234567890@s.whatsapp.net")
+  version     Int      @default(0) // ETag for cache invalidation
+  mediaKey    String   @unique // References LocalMediaService file
+  contentType String
+  fileSize    Int
+  fetchedAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  Account WhatsAppAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@unique([accountId, jid])
+  @@index([accountId, updatedAt])
+}
+
+model WhatsAppAccount {
+  id               String             @id @default(uuid())
+  userId           String
+  name             String
+  phoneNumber      String?
+  isActive         Boolean            @default(true)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  // Disconnect-notification state. See
+  // docs/superpowers/specs/2026-05-16-permanent-disconnect-notifications-design.md.
+  lastConnectedAt        DateTime?
+  disconnectedAt         DateTime?
+  disconnectAlertSentAt  DateTime?
+
+  User             User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  WhatsAppSession  WhatsAppSession?
+  Message          Message[]
+  Detection        Detection[]
+  VideoForward     VideoForward[]
+  ForwardLog       ForwardLog[]
+  AppConfig        AppConfig?
+  ChatInsights     ChatInsights[]
+  ProfilePicture   ProfilePicture[]
+  BehavioralAlert  BehavioralAlert[]
+  TimelineSnapshot TimelineSnapshot[]
+  TimelineAnomaly  TimelineAnomaly[]
+  ChannelCache     ChannelCache[]
+  MediaVerdictCache MediaVerdictCache[]
+  ConversationSummary ConversationSummary[]
+  Contact          Contact[]
+
+  @@unique([userId, name])
+  @@index([userId])
+  @@index([userId, isActive])
+  @@index([disconnectedAt, disconnectAlertSentAt])
+}
+
+model VideoForward {
+  id          String          @id @default(uuid())
+  messageId   String          @unique
+  chatId      String
+  forwardedAt DateTime        @default(now())
+  userId      String
+  accountId   String
+  Message     Message         @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  User        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  Account     WhatsAppAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([userId, chatId, forwardedAt])
+  @@index([accountId, chatId, forwardedAt])
+}
+
+model WhatsAppSession {
+  id          String          @id @default(uuid())
+  sessionData String
+  isActive    Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  accountId   String          @unique
+  Account     WhatsAppAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+}
+
+model ChatInsights {
+  accountId            String
+  chatId               String
+  chatType             String?
+  sentimentScore       Float?
+  positiveCount        Int?
+  neutralCount         Int?
+  negativeCount        Int?
+  sentimentTrend       String?
+  topics               String?
+  topicCount           Int?
+  relationshipType     String?
+  communicationPattern String?
+  avgResponseTime      Float?
+  messageBalance       String?
+  relationshipNote     String?
+  language             String?
+  lastUpdated          DateTime?
+  lastAnalyzed         DateTime?
+  promptVersion        String? // Composite of PROMPT_VERSIONS.{sentiment,topics,relationship} at time of analysis
+  Account              WhatsAppAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@unique([accountId, chatId])
+  @@index([accountId, chatType, lastAnalyzed])
+}
+
+model GroupCache {
+  id        String   @id @default(uuid())
+  accountId String
+  groupJid  String // Group JID (e.g., "120363249134691620@g.us")
+  groupName String // Cached group name/subject
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([accountId, groupJid])
+  @@index([accountId])
+}
+
+model Contact {
+  id          String   @id @default(uuid())
+  accountId   String
+  contactJid  String   // Lookup key: LID (123@lid) or phone JID (972...s.whatsapp.net)
+  realJid     String?  // Resolved phone JID when contactJid is a LID
+  contactName String?  // Contact name saved by account owner
+  notify      String?  // Push name (display name set by the contact)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  Account WhatsAppAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@unique([accountId, contactJid])
+  @@index([accountId])
+}
+
+model ChannelCache {
+  id          String          @id @default(uuid())
+  accountId   String
+  channelJid  String // Channel JID (e.g., "120363249134691620@newsletter")
+  channelName String // Cached channel name
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  Account     WhatsAppAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@unique([accountId, channelJid])
+  @@index([accountId])
+}
+
+model UserInsightsCache {
+  id           String   @id @default(uuid())
+  userId       String
+  accountId    String?
+  language     String   @default("English")
+  insightsData String // JSON string of full insights response
+  periodStart  DateTime
+  periodEnd    DateTime
+  periodDays   Int      @default(5)
+  lastUpdated  DateTime @default(now())
+  createdAt    DateTime @default(now())
+
+  @@unique([userId, accountId, language])
+  @@index([userId, accountId, lastUpdated])
+}
+
+model BehavioralAlert {
+  id                   String          @id @default(uuid())
+  accountId            String
+  chatId               String
+  contactJid           String
+  contactName          String?
+  pattern              String // GROOMING, MANIPULATION, ESCALATION, ISOLATION, CONTROLLING, EMOTIONAL_ABUSE, PEER_PRESSURE, INAPPROPRIATE_CONTACT
+  severity             Int // 1-10
+  summary              String
+  evidence             String // JSON array of message excerpts
+  overallRisk          String // none, low, medium, high, critical
+  timeframeStart       DateTime
+  timeframeEnd         DateTime
+  status               String          @default("active") // active, acknowledged, dismissed
+  acknowledgedAt       DateTime?
+  digestClaimedAt      DateTime?
+  digestSentAt         DateTime?
+  promptVersion        String? // PROMPT_VERSIONS.behavioral at time of analysis
+  // Why this analysis ran. "schedule:weekly" for periodic runs, "category:<NAME>"
+  // for Tier-1 event triggers (e.g. category:SEXUAL_CONTENT). Null for legacy rows.
+  triggeredBy          String?
+  triggeringMessageId  String? // Originating high-risk message id when triggered by event
+  triggeringConfidence Float? // Confidence on the originating detection (0..1)
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+  Account              WhatsAppAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@unique([accountId, chatId, pattern])
+  @@index([accountId, status])
+  @@index([accountId, createdAt])
+  @@index([accountId, severity])
+  @@index([triggeredBy])
+  @@index([accountId, digestClaimedAt, digestSentAt])
+}
+
+model TimelineSnapshot {
+  id             String          @id @default(uuid())
+  accountId      String
+  chatId         String
+  contactJid     String
+  contactName    String?
+  date           DateTime // Daily snapshot date (start of day)
+  messageCount   Int             @default(0)
+  detectionCount Int             @default(0)
+  avgConfidence  Float? // Average confidence of detections
+  riskScore      Float           @default(0) // 0-100 composite risk score
+  sentiment      Float? // From ChatInsights (-1 to 1)
+  topics         String          @default("[]") // JSON array of topics
+  patterns       String          @default("[]") // JSON array of active behavioral patterns
+  createdAt      DateTime        @default(now())
+  Account        WhatsAppAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@unique([accountId, chatId, date])
+  @@index([accountId, chatId, date])
+  @@index([accountId, riskScore])
+  @@index([accountId, date])
+}
+
+model TimelineAnomaly {
+  id             String          @id @default(uuid())
+  accountId      String
+  chatId         String
+  contactJid     String
+  contactName    String?
+  detectedAt     DateTime        @default(now())
+  anomalyType    String // SUDDEN_TONE_CHANGE, MESSAGE_SPIKE, LATE_NIGHT_PATTERN, SENTIMENT_DROP, RISK_SPIKE
+  severity       Int // 1-10
+  description    String
+  evidenceIds    String          @default("[]") // JSON array of message IDs
+  status         String          @default("active") // active, acknowledged, dismissed
+  acknowledgedAt DateTime?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  Account        WhatsAppAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId, chatId, detectedAt])
+  @@index([accountId, status])
+  @@index([accountId, detectedAt])
+}
+
+// Exact-bytes verdict cache for images/stickers (accuracy plan P2). Keyed on
+// the SHA-256 of the downloaded media file: a re-forwarded meme/sticker is
+// byte-identical, so the second+ time we see it we reuse the prior verdict
+// instead of paying the vision model again — consistent verdicts AND lower
+// spend. Scoped per-account for privacy (one family's media is never shared
+// across families). Invalidated by promptVersion mismatch at lookup time.
+model MediaVerdictCache {
+  id            String          @id @default(uuid())
+  accountId     String
+  contentHash   String // sha256 hex of the media file bytes
+  category      String? // HarmCategory as string, or null = benign
+  confidence    Int
+  reasoning     String
+  promptVersion String // PROMPT_VERSIONS.vision at store time; mismatch ⇒ cache miss
+  model         String? // resolved model alias that produced the verdict
+  hitCount      Int             @default(0)
+  createdAt     DateTime        @default(now())
+  lastHitAt     DateTime?
+  Account       WhatsAppAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@unique([accountId, contentHash])
+  @@index([accountId, contentHash])
+}
+
+model ConversationSummary {
+  id            String   @id @default(uuid())
+  accountId     String
+  chatId        String
+  language      String
+  messageCount  Int
+  summary       String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  Account       WhatsAppAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@unique([accountId, chatId, language, messageCount])
+  @@index([accountId, chatId, language, createdAt])
+}
+
+// Enums removed - using strings with application-layer validation
+// See /apps/backend/src/shared/prisma-types.ts for type definitions

@@ -1,0 +1,20 @@
+dist/
+node_modules/
+
+# Environment variables (sensitive)
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+*.env
+.env.*
+!.env.example
+
+# Temporary files
+temp/
+
+# Eval harness run reports (golden dataset IS committed; results are not)
+eval/results/
+

@@ -1,0 +1,13 @@
+# Development Dockerfile for Caddy
+FROM caddy:2-alpine
+
+WORKDIR /etc/caddy
+
+# Copy dev Caddyfile
+COPY Caddyfile.dev /etc/caddy/Caddyfile
+
+# Expose HTTP only
+EXPOSE 80
+
+# Start Caddy
+CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]

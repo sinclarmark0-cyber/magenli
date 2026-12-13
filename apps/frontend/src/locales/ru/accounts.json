@@ -1,0 +1,61 @@
+{
+  "add": {
+    "welcomeTitle": "Добро пожаловать в Magenli",
+    "welcomeSubtitle": "Давайте начнём с подключения WhatsApp-аккаунта вашего ребёнка. Позже вы сможете отслеживать нескольких детей, добавив дополнительные аккаунты.",
+    "title": "Добавьте WhatsApp ребёнка",
+    "firstAccountDescription": "Выберите имя для аккаунта ребёнка (например, «Ноам» или «Яэль»). Это поможет понимать, какой WhatsApp вы отслеживаете.",
+    "additionalAccountDescription": "Введите имя ребёнка, чтобы знать, чей это WhatsApp. Подключить его к WhatsApp можно будет на следующем шаге.",
+    "accountName": "Имя ребёнка",
+    "accountNamePlaceholder": "Например, Ноам, Яэль",
+    "accountNameRequired": "Пожалуйста, введите имя",
+    "accountCountOfMax": "Аккаунт {{current}} из {{max}}",
+    "createError": "Не удалось создать аккаунт. Попробуйте ещё раз.",
+    "cancel": "Отмена",
+    "creating": "Создание...",
+    "getStarted": "Начать",
+    "continueToSetup": "Перейти к настройке",
+    "existingAccountsInfo": "У вас уже есть {{count}} аккаунт. Управлять им можно из меню выбора аккаунтов.",
+    "existingAccountsInfo_plural": "У вас уже есть {{count}} аккаунтов. Управлять ими можно из меню выбора аккаунтов."
+  },
+  "limit": {
+    "maxAccountsReached": "Вы достигли максимального количества аккаунтов — 3.",
+    "deleteToAddMore": "Пожалуйста, удалите один из существующих аккаунтов, прежде чем добавлять новый.",
+    "manageAccounts": "Управление аккаунтами"
+  },
+  "manage": {
+    "title": "Управление аккаунтами",
+    "subtitle": "Управление аккаунтами WhatsApp",
+    "addAccount": "Добавить аккаунт",
+    "maxAccounts": "Максимум 3 аккаунта",
+    "accountLimitInfo": "Использовано аккаунтов: {{current}} из {{max}}",
+    "selected": "Выбрано",
+    "connectedWith": "Подключено: {{phoneNumber}}",
+    "notConnected": "Не подключено к WhatsApp",
+    "connected": "Подключено",
+    "disconnected": "Отключено",
+    "connecting": "Подключение...",
+    "needsSetup": "Требуется настройка",
+    "selectAccount": "Выбрать",
+    "setupWhatsApp": "Настроить подключение к WhatsApp",
+    "reconnect": "Переподключить",
+    "deleteAccount": "Удалить аккаунт",
+    "backToDashboard": "Назад к главной",
+    "noAccounts": "У вас пока нет аккаунтов WhatsApp.",
+    "createFirstAccount": "Создайте свой первый аккаунт, чтобы начать",
+    "createAccount": "Добавить первый аккаунт",
+    "deleteDialog": {
+      "title": "Удалить аккаунт?",
+      "content": "Вы уверены, что хотите удалить «{{name}}»? Это безвозвратно удалит:",
+      "points": [
+        "Все сообщения этого аккаунта",
+        "Все записи обнаружений",
+        "Все настройки этого аккаунта",
+        "Подключение к WhatsApp"
+      ],
+      "warning": "Это действие нельзя отменить.",
+      "cancel": "Отмена",
+      "confirm": "Удалить",
+      "deleting": "Удаление..."
+    }
+  }
+}
