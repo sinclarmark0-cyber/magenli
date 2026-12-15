@@ -3,7 +3,6 @@ import { ConfigService } from '@nestjs/config';
 import { VisionService } from './vision.service';
 import { ApiErrorHandlerService } from './api-error-handler.service';
 import { OpenRouterClientService } from './openrouter-client.service';
-import { PiiRedactorService } from './pii-redactor.service';
 import { BudgetGuardService } from './budget-guard.service';
 import { EscalationPolicyService } from './escalation-policy.service';
 import { HarmCategory } from '../shared/prisma-types';
@@ -15,10 +14,11 @@ jest.mock('fs/promises', () => ({
 
 describe('VisionService - provider safety blocks', () => {
   let service: VisionService;
-  let safeCompletion: jest.Mock;
+  let createMock: jest.Mock;
 
   beforeEach(async () => {
-    safeCompletion = jest.fn();
+    createMock = jest.fn();
+    const fakeClient = { chat: { completions: { create: createMock } } };
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -28,11 +28,10 @@ describe('VisionService - provider safety blocks', () => {
         {
           provide: OpenRouterClientService,
           useValue: {
-            getChatClient: jest.fn().mockResolvedValue({}),
+            getChatClient: jest.fn().mockResolvedValue(fakeClient),
             resolveModel: jest.fn((_m: string) => 'magenli-vision'),
           },
         },
-        { provide: PiiRedactorService, useValue: { safeCompletion } },
         { provide: BudgetGuardService, useValue: { recordSuccess: jest.fn() } },
         { provide: EscalationPolicyService, useValue: { shouldEscalate: jest.fn().mockReturnValue(false) } },
       ],
@@ -42,7 +41,7 @@ describe('VisionService - provider safety blocks', () => {
   });
 
   it('returns a harmful detection when Gemini blocks the image (finish_reason=content_filter, empty content)', async () => {
-    safeCompletion.mockResolvedValue({
+    createMock.mockResolvedValue({
       choices: [{ finish_reason: 'content_filter', message: { content: '' } }],
     });
 
@@ -53,7 +52,7 @@ describe('VisionService - provider safety blocks', () => {
   });
 
   it('returns a harmful detection for a blocked video (empty choices) instead of throwing', async () => {
-    safeCompletion.mockResolvedValue({ choices: [] });
+    createMock.mockResolvedValue({ choices: [] });
 
     const result = await service.analyzeVideoFrames(
       ['/tmp/f1.jpg', '/tmp/f2.jpg'],
@@ -65,7 +64,7 @@ describe('VisionService - provider safety blocks', () => {
   });
 
   it('still parses a normal JSON response', async () => {
-    safeCompletion.mockResolvedValue({
+    createMock.mockResolvedValue({
       choices: [
         {
           finish_reason: 'stop',

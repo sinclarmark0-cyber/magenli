@@ -5,7 +5,6 @@ import { ApiErrorHandlerService } from './api-error-handler.service';
 import { PromptGeneratorService } from './prompt-generator.service';
 import { OpenRouterClientService } from './openrouter-client.service';
 import { BudgetGuardService } from './budget-guard.service';
-import { PiiRedactorService } from './pii-redactor.service';
 import { EscalationPolicyService } from './escalation-policy.service';
 
 const completion = (category: string | null, confidence: number) => ({
@@ -29,7 +28,6 @@ describe('LLMService — two-stage escalation', () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         LLMService,
-        PiiRedactorService,
         EscalationPolicyService,
         {
           provide: ConfigService,

@@ -37,6 +37,18 @@ export const OPENROUTER_PROVIDER_PREFERENCES = {
   data_collection: 'deny',
 } as const;
 
+export type OpenRouterChatCompletionParams =
+  OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming & {
+    provider?: typeof OPENROUTER_PROVIDER_PREFERENCES;
+  };
+
+export function createOpenRouterCompletion(
+  client: OpenAI,
+  params: OpenRouterChatCompletionParams,
+): Promise<OpenAI.Chat.Completions.ChatCompletion> {
+  return client.chat.completions.create(params);
+}
+
 @Injectable()
 export class OpenRouterClientService {
   private readonly logger = new Logger(OpenRouterClientService.name);

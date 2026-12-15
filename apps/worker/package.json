@@ -31,7 +31,6 @@
     "@types/nodemailer": "^7.0.12",
     "axios": "^1.22.0",
     "better-sqlite3": "12.11.1",
-    "compromise": "^14.16.0",
     "dotenv": "^17.4.2",
     "express": "^5.3.0",
     "fluent-ffmpeg": "^2.1.3",

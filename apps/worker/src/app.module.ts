@@ -26,7 +26,6 @@ import { ChatInsightsSchedulerService } from './services/chat-insights-scheduler
 import { BehavioralAlertSchedulerService } from './services/behavioral-alert-scheduler.service';
 import { BehavioralReportService } from './services/behavioral-report.service';
 import { PromptGeneratorService } from './services/prompt-generator.service';
-import { PiiRedactorService } from './services/pii-redactor.service';
 import { EscalationPolicyService } from './services/escalation-policy.service';
 import { MediaVerdictCacheService } from './services/media-verdict-cache.service';
 import { AudioEscalationService } from './services/audio-escalation.service';
@@ -57,7 +56,6 @@ import { WorkerController } from './worker.controller';
     DetectionService,
     ApiErrorHandlerService,
     PromptGeneratorService,
-    PiiRedactorService,
     EscalationPolicyService,
     MediaVerdictCacheService,
     AudioEscalationService,
