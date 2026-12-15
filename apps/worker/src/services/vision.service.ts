@@ -5,8 +5,11 @@ import { HarmCategory } from '../shared/prisma-types';
 import { readFile } from 'fs/promises';
 import { stat } from 'fs/promises';
 import { ApiErrorHandlerService, AnalysisResult } from './api-error-handler.service';
-import { OpenRouterClientService, OPENROUTER_PROVIDER_PREFERENCES } from './openrouter-client.service';
-import { PiiRedactorService } from './pii-redactor.service';
+import {
+  OpenRouterClientService,
+  OPENROUTER_PROVIDER_PREFERENCES,
+  createOpenRouterCompletion,
+} from './openrouter-client.service';
 import { EscalationPolicyService } from './escalation-policy.service';
 import {
   BudgetGuardService,
@@ -46,7 +49,6 @@ export class VisionService {
     private configService: ConfigService,
     private apiErrorHandler: ApiErrorHandlerService,
     private openRouterClientService: OpenRouterClientService,
-    private piiRedactor: PiiRedactorService,
     private budgetGuard: BudgetGuardService,
     private escalationPolicy: EscalationPolicyService,
   ) {
@@ -415,7 +417,7 @@ Apply policies consistently and flag content that violates safety guidelines.`;
       try {
         const client = await this.getClient(accountId);
         completion = await withBudgetGuard(() =>
-          this.piiRedactor.safeCompletion(client, {
+          createOpenRouterCompletion(client, {
             model,
             messages: [
               { role: 'system', content: systemPrompt },

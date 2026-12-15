@@ -5,8 +5,11 @@ import { HarmCategory } from '../shared/prisma-types';
 import { lookup } from 'node:dns/promises';
 import { ApiErrorHandlerService, AnalysisResult } from './api-error-handler.service';
 import { PromptGeneratorService } from './prompt-generator.service';
-import { OpenRouterClientService, OPENROUTER_PROVIDER_PREFERENCES } from './openrouter-client.service';
-import { PiiRedactorService } from './pii-redactor.service';
+import {
+  OpenRouterClientService,
+  OPENROUTER_PROVIDER_PREFERENCES,
+  createOpenRouterCompletion,
+} from './openrouter-client.service';
 import { EscalationPolicyService } from './escalation-policy.service';
 import {
   BudgetGuardService,
@@ -78,7 +81,6 @@ export class LLMService {
     private promptGenerator: PromptGeneratorService,
     private openRouterClientService: OpenRouterClientService,
     private budgetGuard: BudgetGuardService,
-    private piiRedactor: PiiRedactorService,
     private escalationPolicy: EscalationPolicyService,
   ) {
     this.logger.log('LLMService initialized');
@@ -134,7 +136,7 @@ export class LLMService {
   ): Promise<any> {
     const client = await this.getClient(accountId);
     return this.withBudgetTracking(() =>
-      this.piiRedactor.safeCompletion(client, {
+      createOpenRouterCompletion(client, {
         model,
         messages: [
           { role: 'system', content: systemPrompt },
@@ -727,7 +729,7 @@ Apply policies consistently and flag content that violates safety guidelines, in
       let content: string | null | undefined;
       for (const maxTokens of [1000, 2000]) {
         const completion = await this.withBudgetTracking(() =>
-          this.piiRedactor.safeCompletion(client, {
+          createOpenRouterCompletion(client, {
             model,
             messages: [
               { role: 'system', content: systemPrompt },
@@ -1006,7 +1008,7 @@ Apply policies consistently and flag content that violates safety guidelines, in
     try {
       const client = await this.getClient(accountId);
       const completion = await this.withBudgetTracking(() =>
-        this.piiRedactor.safeCompletion(client, {
+        createOpenRouterCompletion(client, {
           model,
           messages: [
             { role: 'system', content: systemPrompt },
@@ -1160,7 +1162,7 @@ Apply policies consistently and flag content that violates safety guidelines, in
       const client = await this.getClient(accountId);
       const callSentimentModel = () =>
         this.withBudgetTracking(() =>
-          this.piiRedactor.safeCompletion(client, {
+          createOpenRouterCompletion(client, {
             model,
             messages: [
               { role: 'system', content: systemPrompt },
@@ -1402,7 +1404,7 @@ Apply policies consistently and flag content that violates safety guidelines, in
     try {
       const client = await this.getClient(accountId);
       const completion = await this.withBudgetTracking(() =>
-        this.piiRedactor.safeCompletion(client, {
+        createOpenRouterCompletion(client, {
           model,
           messages: [
             { role: 'system', content: systemPrompt },
@@ -1635,7 +1637,7 @@ Apply policies consistently and flag content that violates safety guidelines, in
     try {
       const client = await this.getClient(accountId);
       const completion = await this.withBudgetTracking(() =>
-        this.piiRedactor.safeCompletion(client, {
+        createOpenRouterCompletion(client, {
           model,
           messages: [
             { role: 'system', content: systemPrompt },

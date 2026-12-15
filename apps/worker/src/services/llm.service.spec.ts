@@ -5,133 +5,7 @@ import { ApiErrorHandlerService } from './api-error-handler.service';
 import { PromptGeneratorService } from './prompt-generator.service';
 import { OpenRouterClientService } from './openrouter-client.service';
 import { BudgetGuardService } from './budget-guard.service';
-import { PiiRedactorService } from './pii-redactor.service';
 import { EscalationPolicyService } from './escalation-policy.service';
-
-describe('LLMService — PII redaction integration', () => {
-  let service: LLMService;
-  let createMock: jest.Mock;
-  let piiRedactor: PiiRedactorService;
-
-  beforeEach(async () => {
-    createMock = jest.fn();
-    const fakeClient = { chat: { completions: { create: createMock } } };
-
-    const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        LLMService,
-        PiiRedactorService,
-        EscalationPolicyService,
-        {
-          provide: ConfigService,
-          useValue: { get: jest.fn().mockReturnValue(undefined) },
-        },
-        {
-          provide: ApiErrorHandlerService,
-          useValue: {
-            handleApiError: jest.fn((err: any) => { throw err; }),
-          },
-        },
-        {
-          provide: PromptGeneratorService,
-          useValue: {},
-        },
-        {
-          provide: OpenRouterClientService,
-          useValue: {
-            getChatClient: jest.fn().mockResolvedValue(fakeClient),
-            resolveModel: (m: string) => m,
-          },
-        },
-        {
-          provide: BudgetGuardService,
-          useValue: {
-            recordSuccess: jest.fn(),
-            recordOverBudget: jest.fn(),
-          },
-        },
-      ],
-    }).compile();
-
-    service = module.get<LLMService>(LLMService);
-    piiRedactor = module.get<PiiRedactorService>(PiiRedactorService);
-  });
-
-  afterEach(() => {
-    jest.clearAllMocks();
-  });
-
-  it('strips PII before the OpenAI client sees the payload', async () => {
-    createMock.mockResolvedValue({
-      choices: [{ message: { content: '{"category": null, "confidence": 50, "reasoning": "ok"}' } }],
-    });
-
-    const message = 'meet me at alice@example.com or call +15551234567';
-    const context = [
-      { senderName: 'John Smith', content: 'hey there' },
-      { senderName: 'Mary Jones', content: 'hi' },
-    ];
-
-    await service.analyzeText(message, context, 'acct-1');
-
-    expect(createMock).toHaveBeenCalledTimes(1);
-    const sentPayload = createMock.mock.calls[0][0];
-    // The prompt is split into multiple user turns (context first, current
-    // message last) for prefix caching — assert across all of them.
-    const userContent = sentPayload.messages
-      .filter((m: any) => m.role === 'user')
-      .map((m: any) => m.content)
-      .join('\n');
-
-    expect(userContent).not.toContain('alice@example.com');
-    expect(userContent).not.toContain('+15551234567');
-    expect(userContent).not.toContain('John Smith');
-    expect(userContent).not.toContain('Mary Jones');
-    expect(userContent).toMatch(/\[EMAIL\d+\]/);
-    expect(userContent).toMatch(/\[PHONE\d+\]/);
-    expect(userContent).toMatch(/\[USER_A\d+\]/);
-  });
-
-  it('detokenises tokens that appear in the LLM response before returning', async () => {
-    // LLM response references the speaker by token in its reasoning text.
-    createMock.mockResolvedValue({
-      choices: [{
-        message: {
-          content: JSON.stringify({
-            category: 'PROFANITY',
-            confidence: 80,
-            reasoning: '[USER_A1] used vulgar language',
-          }),
-        },
-      }],
-    });
-
-    const result = await service.analyzeText('shit', [{ senderName: 'John Smith', content: 'prior' }], 'acct-1');
-
-    expect(result.reasoning).toContain('John Smith');
-    expect(result.reasoning).not.toContain('[USER_A1]');
-  });
-
-  it('falls through to the original payload when redact() throws — main job must not be interrupted', async () => {
-    createMock.mockResolvedValue({
-      choices: [{ message: { content: '{"category": null, "confidence": 0, "reasoning": "ok"}' } }],
-    });
-
-    // Force the redactor to throw on the next call. The expectation is that
-    // analyzeText() still produces a result without rethrowing.
-    jest.spyOn(piiRedactor, 'redact').mockImplementationOnce(() => {
-      throw new Error('synthetic redactor failure');
-    });
-
-    const result = await service.analyzeText('any message', [], 'acct-1');
-    expect(result).toEqual(expect.objectContaining({ category: null, reasoning: 'ok' }));
-
-    // The OpenAI client was still called — the unredacted payload was sent.
-    expect(createMock).toHaveBeenCalledTimes(1);
-    const sentPayload = createMock.mock.calls[0][0];
-    expect(sentPayload.messages[1].content).toContain('any message');
-  });
-});
 
 describe('LLMService — insights robustness', () => {
   let service: LLMService;
@@ -144,7 +18,6 @@ describe('LLMService — insights robustness', () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         LLMService,
-        PiiRedactorService,
         EscalationPolicyService,
         { provide: ConfigService, useValue: { get: jest.fn().mockReturnValue(undefined) } },
         {

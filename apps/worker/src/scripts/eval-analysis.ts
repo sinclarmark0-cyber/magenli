@@ -25,7 +25,6 @@ import { ApiErrorHandlerService } from '../services/api-error-handler.service';
 import { PromptGeneratorService, PROMPT_VERSIONS } from '../services/prompt-generator.service';
 import { OpenRouterClientService } from '../services/openrouter-client.service';
 import { BudgetGuardService } from '../services/budget-guard.service';
-import { PiiRedactorService } from '../services/pii-redactor.service';
 import { EscalationPolicyService } from '../services/escalation-policy.service';
 import { PrismaService } from '../database/prisma.service';
 import { loadGoldenCases, GoldenCase } from '../eval/dataset';
@@ -58,7 +57,6 @@ const prismaStub = new Proxy(
     PromptGeneratorService,
     OpenRouterClientService,
     BudgetGuardService,
-    PiiRedactorService,
     EscalationPolicyService,
     { provide: PrismaService, useValue: prismaStub },
   ],
