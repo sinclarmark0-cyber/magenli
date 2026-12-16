@@ -7,6 +7,88 @@ import { OpenRouterClientService } from './openrouter-client.service';
 import { BudgetGuardService } from './budget-guard.service';
 import { EscalationPolicyService } from './escalation-policy.service';
 
+describe('LLMService — content-filter fallback', () => {
+  let service: LLMService;
+  let createMock: jest.Mock;
+
+  const geminiBlock = Object.assign(new Error('Gemini blocked the request: PROHIBITED_CONTENT'), {
+    status: 403,
+  });
+  const safeCompletion = {
+    choices: [{ message: { content: '{"category": null, "confidence": 0, "reasoning": "safe"}' } }],
+  };
+
+  beforeEach(async () => {
+    createMock = jest.fn();
+    const fakeClient = { chat: { completions: { create: createMock } } };
+
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        LLMService,
+        ApiErrorHandlerService,
+        EscalationPolicyService,
+        { provide: ConfigService, useValue: { get: jest.fn().mockReturnValue(undefined) } },
+        { provide: PromptGeneratorService, useValue: {} },
+        {
+          provide: OpenRouterClientService,
+          useValue: {
+            getChatClient: jest.fn().mockResolvedValue(fakeClient),
+            resolveModel: (m: string) => m,
+          },
+        },
+        {
+          provide: BudgetGuardService,
+          useValue: { recordSuccess: jest.fn(), recordOverBudget: jest.fn() },
+        },
+      ],
+    }).compile();
+
+    service = module.get<LLMService>(LLMService);
+  });
+
+  it('re-judges a primary 403 safety block with the fallback model', async () => {
+    createMock
+      .mockRejectedValueOnce(geminiBlock)
+      .mockResolvedValueOnce(safeCompletion);
+
+    const result = await service.analyzeText('אלוף!!', [], 'acct-1');
+
+    expect(createMock).toHaveBeenCalledTimes(2);
+    expect(createMock.mock.calls[0][0].model).toBe('magenli-text-primary');
+    expect(createMock.mock.calls[1][0].model).toBe('magenli-text-fallback');
+    expect(result.category).toBeNull();
+  });
+
+  it('keeps the block detection when both primary and fallback are blocked', async () => {
+    createMock
+      .mockRejectedValueOnce(geminiBlock)
+      .mockRejectedValueOnce(geminiBlock);
+
+    const result = await service.analyzeText('אלוף!!', [], 'acct-1');
+
+    expect(createMock).toHaveBeenCalledTimes(2);
+    expect(result).toMatchObject({
+      category: 'THREATS_VIOLENCE',
+      confidence: 90,
+      reasoning: expect.stringContaining('Content blocked'),
+    });
+  });
+
+  it('keeps the block detection when the fallback model fails after a primary block', async () => {
+    createMock
+      .mockRejectedValueOnce(geminiBlock)
+      .mockRejectedValueOnce(new Error('upstream unavailable'));
+
+    const result = await service.analyzeText('אלוף!!', [], 'acct-1');
+
+    expect(createMock).toHaveBeenCalledTimes(2);
+    expect(result).toMatchObject({
+      category: 'THREATS_VIOLENCE',
+      confidence: 90,
+    });
+  });
+});
+
 describe('LLMService — insights robustness', () => {
   let service: LLMService;
   let createMock: jest.Mock;

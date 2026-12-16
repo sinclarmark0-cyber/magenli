@@ -332,7 +332,11 @@ Apply policies consistently and flag content that violates safety guidelines, in
     const rawModel = this.configService.get<string>('OPENROUTER_TEXT_MODEL_PRIMARY') ?? 'magenli-text-primary';
     const model = this.resolveScreenModel(rawModel);
 
+    const rawFallbackModel = this.configService.get<string>('OPENROUTER_TEXT_MODEL_FALLBACK') ?? 'magenli-text-fallback';
+    const fallbackModel = this.openRouterClientService.resolveModel(rawFallbackModel);
+
     let result: AnalysisResult;
+    let screenModel = model;
     try {
       result = await this.analyzeWithModel(model, systemPrompt, userParts, accountId);
     } catch (error: any) {
@@ -342,12 +346,11 @@ Apply policies consistently and flag content that violates safety guidelines, in
       }
 
       // Try fallback model
-      const rawFallbackModel = this.configService.get<string>('OPENROUTER_TEXT_MODEL_FALLBACK') ?? 'magenli-text-fallback';
-      const fallbackModel = this.openRouterClientService.resolveModel(rawFallbackModel);
       if (model !== fallbackModel) {
         this.logger.warn(`Primary model ${model} failed, trying fallback: ${fallbackModel}`);
         try {
           result = await this.analyzeWithModel(fallbackModel, systemPrompt, userParts, accountId);
+          screenModel = fallbackModel;
         } catch (fallbackError: any) {
           this.logger.error(`Both primary and fallback models failed: ${fallbackError.message}`);
           throw fallbackError;
@@ -358,11 +361,40 @@ Apply policies consistently and flag content that violates safety guidelines, in
       }
     }
 
+    // A provider safety-filter refusal (e.g. Gemini 403 PROHIBITED_CONTENT)
+    // can be a false positive on benign context. Re-judge with the fallback
+    // model before recording a block detection; if the fallback also blocks
+    // or errors, keep the block detection so real harmful content isn't lost.
+    if (this.isContentFilterBlock(result) && screenModel !== fallbackModel) {
+      this.logger.warn(
+        `Primary model ${screenModel} blocked by provider content filter, trying fallback: ${fallbackModel}`,
+      );
+      try {
+        const fallbackResult = await this.analyzeWithModel(fallbackModel, systemPrompt, userParts, accountId);
+        if (!this.isContentFilterBlock(fallbackResult)) {
+          result = fallbackResult;
+          screenModel = fallbackModel;
+        } else {
+          this.logger.warn(
+            `Fallback model ${fallbackModel} also blocked by provider content filter; keeping block detection`,
+          );
+        }
+      } catch (fallbackError: any) {
+        if (fallbackError instanceof BudgetExceededError) {
+          throw fallbackError;
+        }
+        this.logger.warn(
+          `Fallback model ${fallbackModel} failed after primary content-filter block ` +
+            `(${fallbackError.message}); keeping block detection`,
+        );
+      }
+    }
+
     // Two-stage escalation: borderline screen positives get a second opinion
     // from a stronger model before they can become a Detection or fire a
     // Tier-1 behavioral trigger. Runs before the RUDE guard so the guard
     // validates the FINAL verdict.
-    result = await this.maybeEscalate(result, systemPrompt, userParts, accountId, model);
+    result = await this.maybeEscalate(result, systemPrompt, userParts, accountId, screenModel);
 
     // Post-hoc guard: RUDE_DISRESPECTFUL is only valid with full conversation context.
     // If the model returns it despite us excluding it from the prompt (e.g. fallback
@@ -527,6 +559,13 @@ Apply policies consistently and flag content that violates safety guidelines, in
         userParts,
         accountId,
       );
+      if (this.isContentFilterBlock(escalated)) {
+        this.logger.warn(
+          `Escalation with ${escalationModel} blocked by provider content filter, keeping screen verdict ` +
+            `${screen.category}@${screen.confidence}`,
+        );
+        return screen;
+      }
       const outcome =
         escalated.category === screen.category
           ? 'confirmed'
@@ -539,17 +578,16 @@ Apply policies consistently and flag content that violates safety guidelines, in
       );
       return escalated;
     } catch (error: any) {
-      // A content-filter block from the strong model's provider is itself a
-      // detection — keep the same semantics as the screen path.
-      if (error.message?.includes('Content blocked')) {
-        throw error;
-      }
       this.logger.warn(
         `Escalation with ${escalationModel} failed, keeping screen verdict ` +
           `${screen.category}@${screen.confidence}: ${error.message}`,
       );
       return screen;
     }
+  }
+
+  private isContentFilterBlock(result: AnalysisResult): boolean {
+    return result.category !== null && result.reasoning.startsWith('Content blocked');
   }
 
   /**
